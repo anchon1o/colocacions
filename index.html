@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="gl"><head><meta charset="utf-8">
-<title>Colocanción</title>
+<title>Colocacions</title>
 <meta name="claude:search" content="Seating planner for music ensembles: choirs, orchestras, wind bands, big bands and chamber groups, drawn to real scale from above on a wooden stage. Pick a template, set sections and rows, bend the curve, drag chairs, slide choir risers under the rows, paste names check from the audience seat whose face is hidden, split any section in two, three or four parts (divisi), take attendance, and export an image or PDF. In Galician, Catalan, Basque and Spanish. Also known as a seating chart maker or stage plot.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Coloca coros, bandas e orquestras no escenario, con gradas, divisi e vista do público.">
-<meta property="og:title" content="Colocanción"><meta property="og:description" content="Coloca coros, bandas e orquestras no escenario."><meta property="og:image" content="/icon-512.png">
+<meta property="og:title" content="Colocacions"><meta property="og:description" content="Coloca coros, bandas e orquestras no escenario."><meta property="og:image" content="/icon-512.png">
 <meta name="theme-color" content="#5b0b22">
 <link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
 <link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;600;800&display=swap" rel="stylesheet">
@@ -33,7 +33,7 @@ header .flag svg{width:27px;height:18px;border-radius:3px;stroke:none}
 #flags button{width:auto;display:flex;gap:10px;padding:0 14px;justify-content:start;color:#fff}
 @media(max-width:560px){header h1 span{display:none}}
 </style>
-<header><h1><svg viewBox="0 0 34 28" aria-hidden="true" style="width:34px;height:28px;stroke:none"><circle cx="4" cy="20" r="3.600" fill="#ff5d8f"/><circle cx="9" cy="9.500" r="3.600" fill="#ff9640"/><circle cx="25" cy="9.500" r="3.600" fill="#56d07a"/><circle cx="30" cy="20" r="3.600" fill="#5db4ff"/><circle cx="17" cy="5" r="4.600" fill="#fff"/><rect x="13" y="19" width="8" height="8" rx="1.500" fill="#fff"/></svg><span>Colocanción</span></h1><input id="title" maxlength="60" autocomplete="off">
+<header><h1><svg viewBox="0 0 34 28" aria-hidden="true" style="width:34px;height:28px;stroke:none"><circle cx="4" cy="20" r="3.600" fill="#ff5d8f"/><circle cx="9" cy="9.500" r="3.600" fill="#ff9640"/><circle cx="25" cy="9.500" r="3.600" fill="#56d07a"/><circle cx="30" cy="20" r="3.600" fill="#5db4ff"/><circle cx="17" cy="5" r="4.600" fill="#fff"/><rect x="13" y="19" width="8" height="8" rx="1.500" fill="#fff"/></svg><span>Colocacions</span></h1><input id="title" maxlength="60" autocomplete="off">
 <button id="undo"><svg viewBox="0 0 24 24"><path d="M8 5 3 10l5 5M3 10h11a6 6 0 0 1 0 12h-3"/></svg></button>
 <button id="redo"><svg viewBox="0 0 24 24"><path d="m16 5 5 5-5 5M21 10H10a6 6 0 0 0 0 12h3"/></svg></button>
 <button id="file"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg></button>
@@ -55,7 +55,7 @@ header .flag svg{width:27px;height:18px;border-radius:3px;stroke:none}
 #toast{position:absolute;left:50%;bottom:58px;transform:translateX(-50%);background:var(--deep);color:#fff;border-radius:10px;padding:10px 16px;font-size:15px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none;width:max-content;max-width:90%;text-align:center}
 #toast.on{opacity:1}
 </style>
-<main id="stage"><svg id="cv" role="img"></svg><div id="views"></div><div id="info"></div>
+<main id="stage"><svg id="cv" role="img"></svg><div id="views"></div><div id="groups"></div><div id="info"></div>
 <div id="zoom"><button data-z=".8">−</button><button data-z="0"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M1 6V1h5m6 0h5v5m0 6v5h-5m-6 0H1v-5"/></svg></button><button data-z="1.25">+</button></div><div id="toast" role="status"></div></main>
 <style>
 #panel{background:var(--panel);padding:10px 12px;overflow:auto;max-height:min(46dvh,340px);display:grid;gap:9px;align-content:start}
@@ -76,9 +76,10 @@ label.sl input{grid-column:1/-1;width:100%;height:28px;margin:0;accent-color:var
 input[type=text],textarea,select{background:var(--fill);border:0;border-radius:10px;min-height:42px;padding:0 11px;font-size:16px;width:100%}
 textarea{padding:9px 11px;height:112px;resize:none;display:block}
 input[type=color]{width:46px;height:42px;padding:3px;border:0;border-radius:10px;background:var(--fill);flex:none}
-.tpl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-.tpl button{background:var(--fill);border-radius:10px;padding:4px 2px 6px;font-size:13px;font-weight:600;line-height:1.1}
-.tpl svg{display:block;width:100%;height:44px;margin-bottom:3px}
+.tpl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+#groups{position:absolute;left:8px;top:58px;max-width:calc(100% - 142px);display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;border-radius:10px;padding-right:22px;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 26px),#0000);mask:linear-gradient(90deg,#000 calc(100% - 26px),#0000)}#groups:empty{display:none}#groups button{flex:none;min-height:38px;padding:0 11px;border-radius:10px;background:var(--panel);font-size:14px;font-weight:600;white-space:nowrap}#groups .on{background:var(--acc);color:var(--on)}
+.tpl button{background:var(--fill);border-radius:10px;padding:4px 1px 5px;hyphens:auto;font-size:13px;font-weight:600;line-height:1.1}
+.tpl svg{display:block;width:100%;height:31px;margin-bottom:3px}
 .ob{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
 .ob button{background:var(--fill);border-radius:10px;padding:4px 1px 5px;font-size:13px;line-height:1.05;hyphens:auto;overflow-wrap:anywhere}
 .ob svg{display:block;width:100%;height:32px;margin-bottom:2px}
@@ -111,7 +112,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const T={
 models:['Modelos','Models','Ereduak','Modelos'],secs:['Seccións','Seccions','Sekzioak','Secciones'],rows:['Filas','Files','Ilarak','Filas'],risers:['Gradas','Grades','Harmailak','Gradas'],objs:['Obxectos','Objectes','Objektuak','Objetos'],names:['Nomes','Noms','Izenak','Nombres'],
 cond:['Dirección','Direcció','Zuzendaria','Dirección'],mus:['Músicos','Músics','Musikariak','Músicos'],pub:['Público','Públic','Publikoa','Público'],stalls:['Platea','Platea','Plateatik','Platea'],box:['Palco','Llotja','Palkotik','Palco'],hid:['Caras tapadas','Cares tapades','Aurpegi estaliak','Caras tapadas'],seen:['Vense todas as caras','Es veuen totes les cares','Aurpegi guztiak ikusten dira','Se ven todas las caras'],
-missing:['faltan','falten','falta dira','faltan'],off:['Falta','Falta','Falta da','Falta'],roll:['Pasar lista','Passa llista','Zerrenda pasatu','Pasar lista'],rollhint:['Toca a quen falta.','Toca qui falta.','Ukitu falta dena.','Toca a quien falta.'],byh:['Por altura','Per alçada','Altueraz','Por altura'],byhok:['Altos atrás, baixos diante','Alts darrere, baixos davant','Altuak atzean, baxuak aurrean','Altos detrás, bajos delante'],noh:['Escribe antes as alturas: Uxía 165','Escriu abans les alçades: Uxía 165','Idatzi lehenago altuerak: Uxía 165','Escribe antes las alturas: Uxía 165'],dvsplit:['Repartir…','Reparteix…','Banatu…','Repartir…'],dvc:['De esquerda a dereita','D’esquerra a dreta','Ezkerretik eskuinera','De izquierda a derecha'],dvf:['De diante a atrás','De davant a darrere','Aurretik atzera','De delante a atrás'],dva:['Alternando','Alternant','Txandaka','Alternando'],dvg:['Xuntar partes','Ajunta les parts','Elkartu zatiak','Juntar partes'],dvhint:['Toca a alguén para cambialo de parte','Toca algú per canviar-lo de part','Ukitu norbait zatiz aldatzeko','Toca a alguien para cambiarlo de parte'],mirror:['Espello','Mirall','Ispilua','Espejo'],lsec:['Sección','Secció','Sekzioa','Sección'],lname:['Nome','Nom','Izena','Nombre'],lboth:['Ambos','Tots dos','Biak','Ambos'],
+missing:['faltan','falten','falta dira','faltan'],off:['Falta','Falta','Falta da','Falta'],roll:['Pasar lista','Passa llista','Zerrenda pasatu','Pasar lista'],rollhint:['Toca a quen falta.','Toca qui falta.','Ukitu falta dena.','Toca a quien falta.'],byh:['Por altura','Per alçada','Altueraz','Por altura'],byhok:['Altos atrás, baixos diante','Alts darrere, baixos davant','Altuak atzean, baxuak aurrean','Altos detrás, bajos delante'],noh:['Escribe antes as alturas: Uxía 165','Escriu abans les alçades: Uxía 165','Idatzi lehenago altuerak: Uxía 165','Escribe antes las alturas: Uxía 165'],dvsplit:['Repartir…','Reparteix…','Banatu…','Repartir…'],dvc:['De esquerda a dereita','D’esquerra a dreta','Ezkerretik eskuinera','De izquierda a derecha'],dvf:['De diante a atrás','De davant a darrere','Aurretik atzera','De delante a atrás'],dva:['Alternando','Alternant','Txandaka','Alternando'],dvg:['Xuntar partes','Ajunta les parts','Elkartu zatiak','Juntar partes'],dvhint:['Toca a alguén para cambialo de parte','Toca algú per canviar-lo de part','Ukitu norbait zatiz aldatzeko','Toca a alguien para cambiarlo de parte'],groups:['grupos','grups','talde','grupos'],repl:['Cambiar este grupo','Canvia aquest grup','Aldatu talde hau','Cambiar este grupo'],addg:['+ Engadir grupo','+ Afegeix grup','+ Gehitu taldea','+ Añadir grupo'],face:['Mirar ao podio','Mira al podi','Podiumera begira','Mirar al podio'],offst:['Fóra do escenario','Fora de l’escenari','Eszenatokitik kanpo','Fuera del escenario'],gmove:['Arrastra o grupo para movelo','Arrossega el grup per moure’l','Arrastatu taldea mugitzeko','Arrastra el grupo para moverlo'],lift:['Altura do chan','Alçada del terra','Lurretik altuera','Altura del suelo'],group:['Grupo','Grup','Taldea','Grupo'],mirror:['Espello','Mirall','Ispilua','Espejo'],lsec:['Sección','Secció','Sekzioa','Sección'],lname:['Nome','Nom','Izena','Nombre'],lboth:['Ambos','Tots dos','Biak','Ambos'],
 undo:['Desfacer','Desfés','Desegin','Deshacer'],redo:['Refacer','Refés','Berregin','Rehacer'],file:['Gardar e exportar','Desa i exporta','Gorde eta esportatu','Guardar y exportar'],lang:['Idioma','Idioma','Hizkuntza','Idioma'],title:['Título do plano','Títol del plànol','Planoaren izenburua','Título del plano'],fit:['Encadrar','Enquadra','Egokitu','Encuadrar'],
 people:['persoas','persones','pertsona','personas'],nrows:['filas','files','ilara','filas'],stands:['atrís','faristols','atril','atriles'],out:['fóra do escenario','fora de l’escenari','eszenatokitik kanpo','fuera del escenario'],
 blocks:['Bloques','Blocs','Blokeak','Bloques'],byrows:['Por filas','Per files','Ilaraka','Por filas'],mixed:['Mesturado','Barrejat','Nahasita','Mezclado'],free:['Libre','Lliure','Librea','Libre'],
@@ -126,7 +127,7 @@ del:['Borrar','Esborra','Ezabatu','Borrar'],dup:['Duplicar','Duplica','Bikoiztu'
 nameshint:['Un nome por liña, coa altura se queres: Uxía 165','Un nom per línia, amb l’alçada si vols: Uxía 165','Izen bat lerroko, nahi baduzu altuerarekin: Uxía 165','Un nombre por línea, con la altura si quieres: Uxía 165'],apply:['Aplicar','Aplica','Aplikatu','Aplicar'],
 png:['Imaxe','Imatge','Irudia','Imagen'],pdf:['PDF con listaxe','PDF amb llista','PDF zerrendarekin','PDF con listado'],json:['Copia (.json)','Còpia (.json)','Kopia (.json)','Copia (.json)'],open:['Abrir copia','Obre una còpia','Ireki kopia','Abrir copia'],mine:['Os meus planos','Els meus plànols','Nire planoak','Mis planos'],saved:['Gárdase só neste dispositivo.','Es desa només en aquest dispositiu.','Gailu honetan bakarrik gordetzen da.','Se guarda solo en este dispositivo.'],copy:['Copia','Còpia','Kopia','Copia'],
 none:['Sen atril','Sense faristol','Atrilik gabe','Sin atril'],each:['Un cada un','Un cadascú','Bana','Uno cada uno'],pair:['Un cada dous','Un cada dos','Biko bat','Uno cada dos'],up:['Antes','Abans','Lehenago','Antes'],down:['Despois','Després','Geroago','Después'],abbr:['Abrev.','Abrev.','Laburd.','Abrev.'],
-loaded:['Modelo cargado. Podes desfacer.','Model carregat. Pots desfer.','Eredua kargatuta. Desegin dezakezu.','Modelo cargado. Puedes deshacer.'],bad:['Ese ficheiro non é unha copia de Colocanción.','Aquest fitxer no és una còpia de Colocanción.','Fitxategi hori ez da Colocanción kopia bat.','Ese archivo no es una copia de Colocanción.'],ok:['Feito','Fet','Eginda','Hecho'],nosave:['Non se puido descargar.','No s’ha pogut descarregar.','Ezin izan da deskargatu.','No se pudo descargar.'],nostore:['Sen espazo: descarga unha copia.','Sense espai: descarrega una còpia.','Lekurik ez: deskargatu kopia bat.','Sin espacio: descarga una copia.'],audience:['PÚBLICO','PÚBLIC','PUBLIKOA','PÚBLICO'],
+loaded:['Modelo cargado. Podes desfacer.','Model carregat. Pots desfer.','Eredua kargatuta. Desegin dezakezu.','Modelo cargado. Puedes deshacer.'],bad:['Ese ficheiro non é unha copia de Colocacions.','Aquest fitxer no és una còpia de Colocacions.','Fitxategi hori ez da Colocacions kopia bat.','Ese archivo no es una copia de Colocacions.'],ok:['Feito','Fet','Eginda','Hecho'],nosave:['Non se puido descargar.','No s’ha pogut descarregar.','Ezin izan da deskargatu.','No se pudo descargar.'],nostore:['Sen espazo: descarga unha copia.','Sense espai: descarrega una còpia.','Lekurik ez: deskargatu kopia bat.','Sin espacio: descarga una copia.'],audience:['PÚBLICO','PÚBLIC','PUBLIKOA','PÚBLICO'],
 untitled:['Plano sen título','Plànol sense títol','Izenik gabeko planoa','Plano sin título'],units:['Unidades','Unitats','Unitateak','Unidades'],empty:['Escolle un modelo ou engade filas.','Tria un model o afegeix files.','Aukeratu eredu bat edo gehitu ilarak.','Elige un modelo o añade filas.']};
 const t=k=>T[k][LG.indexOf(L)];
 /* seccións: abreviatura, cor, nomes, atril(0 non,1 cada un,2 cada dous) */
@@ -138,15 +139,16 @@ fl:['Fl','#1788a8',['Frautas','Flautes','Flautak','Flautas'],1],ob:['Ob','#12708
 sa:['SxA','#23803f',['Saxos altos','Saxos alts','Saxo altuak','Saxos altos'],1],st:['SxT','#1a6d50',['Saxos tenores','Saxos tenors','Saxo tenoreak','Saxos tenores'],1],sb:['SxB','#14543c',['Saxos barítonos','Saxos barítons','Saxo baritonoak','Saxos barítonos'],1],
 hn:['Tpa','#a8720a',['Trompas','Trompes','Tronpak','Trompas'],1],tp:['Tpt','#c05a00',['Trompetas','Trompetes','Tronpetak','Trompetas'],1],fc:['Fis','#a0520a',['Fliscornos','Fiscorns','Fliskornoak','Fliscornos'],1],tb:['Tbn','#8a4b12',['Trombóns','Trombons','Tronboiak','Trombones'],1],eu:['Bom','#7a5a1a',['Bombardinos','Bombardins','Bonbardinoak','Bombardinos'],1],tu:['Tba','#5f4410',['Tubas','Tubes','Tubak','Tubas'],1],
 pc:['Pc','#5f5470',['Percusión','Percussió','Perkusioa','Percusión'],1],pn:['Pno','#3a3a42',['Piano','Piano','Pianoa','Piano'],0],hp:['Arp','#96528a',['Arpa','Arpa','Harpa','Arpa'],1],gt:['Gt','#8c3b6a',['Guitarras','Guitarres','Gitarrak','Guitarras'],1],bs:['Bx','#46506a',['Baixo','Baix','Baxua','Bajo'],1],dr:['Bat','#5f5470',['Batería','Bateria','Bateria','Batería'],0],
+I1:['I1','#a87b00',['Infantil 1','Infantil 1','Haurrak 1','Infantil 1'],0],I2:['I2','#0c8599',['Infantil 2','Infantil 2','Haurrak 2','Infantil 2'],0],I3:['I3','#7048c8',['Infantil 3','Infantil 3','Haurrak 3','Infantil 3'],0],
 ga:['Gta','#1a6ba8',['Gaitas','Gaites','Gaitak','Gaitas'],0],tm:['Tam','#b03a2e',['Tamborís','Tamborins','Danbolinak','Tamboriles'],0],bo:['Bmb','#6b2d2d',['Bombos','Bombos','Bonboak','Bombos'],0],pd:['Pan','#8a7010',['Pandeiretas','Panderetes','Panderoak','Panderetas'],0]};
 const O={gp:[150,210,['Piano de cola','Piano de cua','Isats-pianoa','Piano de cola']],up:[150,62,['Piano vertical','Piano vertical','Piano zuta','Piano vertical']],hc:[95,220,['Clave','Clavicèmbal','Klabea','Clave']],org:[130,65,['Órgano','Orgue','Organoa','Órgano']],hrp:[55,105,['Arpa','Arpa','Harpa','Arpa']],
 timp:[230,115,['Timbais','Timbales','Tinbalak','Timbales']],bd:[95,55,['Bombo','Bombo','Bonboa','Bombo']],mar:[240,100,['Marimba','Marimba','Marinba','Marimba']],vib:[145,80,['Vibráfono','Vibràfon','Bibrafonoa','Vibráfono']],xyl:[140,70,['Xilófono','Xilòfon','Xilofonoa','Xilófono']],
 gls:[95,50,['Lira','Lira','Lira','Lira']],chm:[90,60,['Campás','Campanes','Kanpaiak','Campanas']],gng:[115,45,['Gong','Gong','Gonga','Gong']],kit:[180,160,['Batería','Bateria','Bateria','Batería']],tab:[120,60,['Mesa','Taula','Mahaia','Mesa']],
 std:[50,34,['Atril','Faristol','Atrila','Atril']],mic:[30,30,['Micro','Micro','Mikroa','Micro']],amp:[60,45,['Ampli','Ampli','Anplia','Ampli']],box:[100,100,['Tarima','Tarima','Tarima','Tarima']],txt:[100,30,['Texto','Text','Testua','Texto']]};
 const M={
-cb:['Coro en bloques','Cor en blocs','Abesbatza blokeka','Coro en bloques'],cr:['Coro por filas','Cor per files','Abesbatza ilaraka','Coro por filas'],cm:['Coro mesturado','Cor barrejat','Abesbatza nahasia','Coro mezclado'],ce:['Voces iguais','Veus iguals','Ahots berdinak','Voces iguales'],
+cb:['Coro en bloques','Cor en blocs','Blokeka','Coro en bloques'],cr:['Coro por filas','Cor per files','Ilaraka','Coro por filas'],cm:['Coro alterno','Cor barrejat','Nahasita','Coro mezclado'],ce:['Voces iguais','Veus iguals','Ahots berdinak','Voces iguales'],
 sy:['Sinfónica','Simfònica','Sinfonikoa','Sinfónica'],so:['Corda','Corda','Harizkoak','Cuerda'],wb:['Banda','Banda','Banda','Banda'],bb:['Big band','Big band','Big band','Big band'],
-q4:['Cuarteto','Quartet','Laukotea','Cuarteto'],q5:['Quinteto de vento','Quintet de vent','Haize-boskotea','Quinteto de viento'],gg:['Gaitas','Gaites','Gaitak','Gaitas'],em:['Baleiro','Buit','Hutsik','Vacío']};
+q4:['Cuarteto','Quartet','Laukotea','Cuarteto'],q5:['Quinteto de vento','Quintet de vent','Haize boskotea','Quinteto de viento'],ci:['Coro infantil','Cor infantil','Haur abesbatza','Coro infantil'],fa:['Fanfarra','Fanfara','Fanfarrea','Fanfarria'],gr:['Gran concerto','Gran concert','Kontzertu handia','Gran concierto'],gg:['Gaitas','Gaites','Gaitak','Gaitas'],em:['Baleiro','Buit','Hutsik','Vacío']};
 const FL={gl:'<svg viewBox="0 0 27 18"><path fill="#fff" d="M0 0h27v18H0z"/><path stroke="#0a8fd6" stroke-width="4.5" d="m0 0 27 18"/></svg>',ca:'<svg viewBox="0 0 27 18"><path fill="#fcdd09" d="M0 0h27v18H0z"/><path stroke="#da121a" stroke-width="2" d="M0 3h27M0 7h27M0 11h27M0 15h27"/></svg>',eu:'<svg viewBox="0 0 27 18"><path fill="#d52b1e" d="M0 0h27v18H0z"/><path stroke="#009b48" stroke-width="3" d="m0 0 27 18M27 0 0 18"/><path stroke="#fff" stroke-width="3" d="M13.500 0v18M0 9h27"/></svg>',es:'<svg viewBox="0 0 27 18"><path fill="#c60b1e" d="M0 0h27v18H0z"/><path fill="#ffc400" d="M0 4.500h27v9H0z"/></svg>'};
 const LN={gl:'Galego',ca:'Català',eu:'Euskara',es:'Castellano'};
 
@@ -158,6 +160,12 @@ const sec=k=>({k,name:'',ab:'',col:S[k]?.[1]||'#555',st:S[k]?.[3]??0});
 const item=(k,x,y,rot=0,o={})=>({id:uid(),k,x,y,rot,w:O[k][0],d:O[k][1],...o});
 const R=(str,o={})=>({seats:str.split(' ').filter(Boolean).flatMap(p=>{const[k,n]=p.split(':');return Array.from({length:+n},()=>seat(k))}),...o});
 const fr=(k,deg,rad)=>({...seat(k),x:Math.sin(deg*Math.PI/180)*rad,y:-Math.cos(deg*Math.PI/180)*rad});
+const GN={o:['Orquestra','Orquestra','Orkestra','Orquesta'],c1:['Coro I','Cor I','I. abesbatza','Coro I'],c2:['Coro II','Cor II','II. abesbatza','Coro II'],f1:['Metais esquerda','Metalls esquerra','Metalak ezker','Metales izquierda'],f2:['Metais dereita','Metalls dreta','Metalak eskuin','Metales derecha'],so:['Solistas','Solistes','Bakarlariak','Solistas']};
+/* ---------- un plano = escenario + obxectos + grupos; cada grupo é unha formación coa súa posición e xiro.
+   D.rows, D.curve, D.secs… len e escriben no grupo activo (D.act). ---------- */
+const FK=['curve','ap','sp','dr','r0','gap','fill','chairs','pat','rfill','podium','rows','free','risers','secs','dvm','gn','x','y','rot','h','out'];
+function wrap(d){if(!d.groups){const g={gn:'',x:0,y:0,rot:0,h:0};for(const k of FK)if(d[k]!==undefined)g[k]=d[k];d={v:1,id:d.id,name:d.name,at:d.at,stage:d.stage,items:d.items,groups:[g],act:0}}
+ for(const k of FK)Object.defineProperty(d,k,{get(){return d.groups[d.act][k]},set(v){d.groups[d.act][k]=v},configurable:true});return d}
 const usedSecs=d=>{const ks=[];for(const s of[...d.rows.flatMap(r=>r.seats),...d.free])if(!ks.includes(s.s))ks.push(s.s);d.secs=Object.keys(S).filter(k=>ks.includes(k)).map(sec);return d};
 function choir(pat,cnt,rows=4){const d=base({pat,rfill:true,secs:cnt.map(c=>sec(c[0])),rows:Array.from({length:rows},()=>({seats:[]})),curve:.9,stage:{on:true,w:1200,d:850,f:130}});let i=0;for(const[k,n]of cnt)for(let j=0;j<n;j++)d.rows[i++%rows].seats.push(seat(k));arrange(d);cover(d,3);return d}
 const TPL={
@@ -169,19 +177,32 @@ bb:()=>usedSecs(base({curve:0,chairs:true,sp:95,dr:140,r0:230,podium:false,rows:
 q4:()=>usedSecs(base({fill:true,chairs:true,ap:140,r0:125,podium:false,rows:[R('v1:1 v2:1 va:1 vc:1')],stage:{on:true,w:700,d:450,f:120}})),
 q5:()=>usedSecs(base({fill:true,chairs:true,ap:160,r0:135,podium:false,rows:[R('fl:1 ob:1 hn:1 fg:1 cl:1')],stage:{on:true,w:700,d:450,f:120}})),
 gg:()=>usedSecs(base({fill:true,ap:150,r0:260,dr:130,podium:false,rows:[R('ga:8'),R('ga:10'),R('pd:3 tm:4 bo:2',{ap:90})],stage:{on:true,w:1200,d:850,f:120}})),
+ci:()=>{const d=choir('b',[['I1',14],['I2',14],['I3',12]],3);d.sp=52;d.dr=65;d.r0=300;d.rows.forEach(r=>r.seats.forEach((s,i)=>s.h=125+i*7%22));d.risers.forEach(g=>g.dp=65);cover(d);return d},
+fa:()=>usedSecs(base({fill:false,sp:85,curve:.35,r0:170,podium:false,rows:[R('tp:4 tb:3')],stage:{on:true,w:800,d:450,f:120}})),
+gr:()=>{const gs=[],L_=LG.indexOf(L),add=(k,d,o)=>{const g=wrap(d).groups[0];Object.assign(g,{gn:GN[k]?.[L_]||M[k][L_]},o);gs.push(g)};
+ add('o',usedSecs(base({fill:true,chairs:true,ap:172,r0:200,dr:125,rows:[R('v1:2 v2:2 va:2 vc:2'),R('v1:4 v2:4 va:3 vc:3'),R('v1:4 v2:4 va:3 vc:3'),R('v1:4 v2:4 va:4 vc:4',{ap:150}),R('fl:4 ob:4',{ap:62}),R('cl:4 fg:4',{ap:54}),R('hn:6 tp:4 tb:3 tu:1',{ap:100})],free:[fr('cb',66,790),fr('cb',74,790),fr('cb',82,790),fr('cb',66,910),fr('cb',74,910),fr('cb',82,910),fr('pc',-9,1185),fr('pc',9,1185),fr('pc',-30,1150),fr('pc',30,1150),fr('pn',-72,850),fr('hp',-61,820)]})),{});
+ const ch=n=>{const d=choir('b',[['S',n],['A',n],['T',n-3],['B',n-3]],5);d.sp=55;d.curve=.35;d.r0=500;settle(d);cover(d,4);return d};
+ add('c1',ch(16),{podium:false,x:-640,y:-900,rot:-16});add('c2',ch(16),{podium:false,x:640,y:-900,rot:16});
+ const ci=TPL.ci();ci.curve=.3;settle(ci);add('ci',ci,{podium:false,x:0,y:-1310});
+ add('so',usedSecs(base({podium:false,rows:[{seats:[]}],free:['S','A','T','B'].map((k,i)=>({...seat(k),lead:1,x:[-240,-160,160,240][i],y:125}))})),{});
+ add('f1',TPL.fa(),{podium:false,x:-1290,y:-300,rot:-90,h:300,out:1});add('f2',TPL.fa(),{podium:false,x:1290,y:-300,rot:90,h:300,out:1});
+ return{v:1,id:uid(),name:'',stage:{on:true,w:2520,d:2250,f:215},items:[item('timp',0,-1085),item('bd',-330,-1010,-18),item('mar',-560,-900,-32),item('xyl',400,-985,22),item('gng',560,-905,32),item('gp',-900,-300,70),item('hrp',-790,-420,-60),item('org',0,-1905)],groups:gs,act:0}},
 em:()=>base({secs:['S','A','T','B'].map(sec),rows:[{seats:[]}]})};
 
 /* ---------- xeometría ---------- */
 const C=d=>Math.max(d.curve,.002), rad=(d,i)=>d.r0/C(d)+i*d.dr, cyOf=d=>d.r0/C(d)-d.r0;
-const pt=(d,r,a)=>[r*Math.sin(a),cyOf(d)-r*Math.cos(a)];
-const polar=(d,x,y)=>{const c=cyOf(d);return[Math.hypot(x,c-y),Math.atan2(x,c-y)]};
+const loc=(g,x,y)=>{const a=(g.rot||0)*Math.PI/180,c=Math.cos(a),s=Math.sin(a);return[(g.x||0)+x*c-y*s,(g.y||0)+x*s+y*c]};
+const unl=(g,x,y)=>{const a=(g.rot||0)*Math.PI/180,c=Math.cos(a),s=Math.sin(a);x-=g.x||0;y-=g.y||0;return[x*c+y*s,y*c-x*s]};
+const pt=(d,r,a)=>loc(d,r*Math.sin(a),cyOf(d)-r*Math.cos(a)),gs=d=>d.groups||[d];
+const polar=(d,X,Y)=>{const c=cyOf(d),[x,y]=unl(d,X,Y);return[Math.hypot(x,c-y),Math.atan2(x,c-y)]};
 function rowAng(d,i){const r=d.rows[i],n=r.seats.length,q=rad(d,i),off=(r.off||0)/q,max=(r.ap??d.ap)*Math.PI/180;
  let p=[0];for(let j=1;j<n;j++)p.push(p[j-1]+d.sp+(r.seats[j].s!==r.seats[j-1].s?d.gap:0));
  const len=p[n-1]||0;let k=1/q;
  if(d.fill){const arc=Math.min(max,2*Math.PI*.95)*Math.min(1,(d.curve<.15?(r.ap??d.ap)/170*600/(q*max):1));k=len?arc/len:0}else if(len/q>max)k=max/len;
  return p.map(v=>(v-len/2)*k+off)}
-function place(d){const o=[];d.rows.forEach((r,i)=>{const an=rowAng(d,i),q=rad(d,i);r.seats.forEach((s,j)=>{const[x,y]=pt(d,q,an[j]);o.push({s,row:i,j,x,y,a:an[j]})})});
- for(const s of d.free)o.push({s,row:-1,x:s.x,y:s.y,a:Math.atan2(s.x,-s.y)});return o}
+function place(D0){return gs(D0).flatMap(place1)}
+function place1(d,gi=0){const o=[],A0=(d.rot||0)*Math.PI/180;d.rows.forEach((r,i)=>{const an=rowAng(d,i),q=rad(d,i);r.seats.forEach((s,j)=>{const[x,y]=pt(d,q,an[j]);o.push({s,g:gi,row:i,j,x,y,la:an[j],a:an[j]+A0})})});
+ for(const s of d.free){const[x,y]=loc(d,s.x,s.y),la=Math.atan2(s.x,-s.y);o.push({s,g:gi,row:-1,x,y,la,a:la+A0})}return o}
 const rb=(d,g)=>rad(d,g.k+g.n-1)+g.dp/2;
 const rAng=(d,g)=>{const q=rb(d,g);return[g.s/q,g.w/2/q]};
 const secOf=(d,k)=>d.secs.find(s=>s.k===k)||sec(k);
@@ -191,7 +212,7 @@ const FLD=['n','h','lead','off','dv'],copyP=(to,o)=>{for(const f of FLD)if(o[f]=
 const nDv=c=>c.dv>1?c.dv:1,part=(c,s,n=nDv(c))=>n>1?Math.min(n-1,s.dv?.[n-2]||0):-1;
 const pAb=(c,s,n=nDv(c))=>{const p=typeof s==='number'?s:part(c,s,n),a=sAb(c);return p<0?a:a+(/\d$/.test(a)?'abcd'[p]:p+1)};
 const pCol=(c,s)=>{const n=nDv(c),p=typeof s==='number'?s:part(c,s);if(p<0)return c.col;const t=.12-p*(.56/(n-1)),v=[1,3,5].map(i=>parseInt(c.col.slice(i,i+2),16));return'#'+v.map(x=>Math.round(t>0?x+(255-x)*t:x*(1+t)).toString(16).padStart(2,'0')).join('')};
-const byAng=(a,b)=>a.a-b.a,byRow=(a,b)=>(a.row<0?99:a.row)-(b.row<0?99:b.row)||a.a-b.a;
+const byAng=(a,b)=>a.la-b.la,byRow=(a,b)=>(a.row<0?99:a.row)-(b.row<0?99:b.row)||a.la-b.la;
 function spread(d,c,ns){const m=d.dvm||'c',ps=place(d).filter(p=>p.s.s===c.k).sort(m==='c'?byAng:byRow);ps.forEach((p,i)=>{const v=[...(p.s.dv||[0,0,0])];for(const n of ns)v[n-2]=m==='a'?i%n:Math.floor(i*n/ps.length);p.s.dv=v})}
 const autoN=c=>[2,3,4].filter(n=>!c.man?.[n]);
 function ensure(d){for(const c of d.secs){const q=ofSec(d,c.k),miss=q.filter(s=>!s.dv);if(!miss.length)continue;const has=q.filter(s=>s.dv);
@@ -217,8 +238,9 @@ function cover(d,n){const nr=d.rows.length;const g0=d.risers[0]||{};n=Math.max(2
  if(mn>mx)mn=mx=0;const len=(mx-mn)*q+50,m=Math.max(1,Math.min(24,Math.ceil(len/w-.05))),c=(mn+mx)/2*q;
  d.risers=Array.from({length:m},(_,i)=>({id:uid(),k,n,w,dp,h,s:c+(i-(m-1)/2)*w}));d.rfill=true}
 const settle=d=>{arrange(d);if(d.rfill)cover(d);ensure(d);for(const c of d.secs)spread(d,c,autoN(c))};
-function level(d,p){if(p.row<0)return 0;let l=0;for(const g of d.risers){const[a,h]=rAng(d,g),j=p.row-g.k;if(j>=0&&j<g.n&&Math.abs(p.a-a)<=h+.001)l=Math.max(l,(j+1)*g.h)}return l}
-function standsOf(d,ps){const o=[],m={};for(const p of ps){const st=secOf(d,p.s.s).st;if(!st)continue;const key=p.row+p.s.s,pr=m[key];
+function level(d,p){d=gs(d)[p.g];const H=d.h||0;if(p.row<0)return H;let l=0;for(const g of d.risers){const[a,h]=rAng(d,g),j=p.row-g.k;if(j>=0&&j<g.n&&Math.abs(p.la-a)<=h+.001)l=Math.max(l,(j+1)*g.h)}return l+H}
+const standsOf=(d,ps)=>gs(d).flatMap((g,i)=>stands1(g,ps.filter(p=>p.g===i)));
+function stands1(d,ps){const o=[],m={};for(const p of ps){const st=secOf(d,p.s.s).st;if(!st)continue;const key=p.row+p.s.s,pr=m[key];
   if(st==2&&p.row>=0&&pr&&pr.j===p.j-1){o.push([(pr.x+p.x)/2,(pr.y+p.y)/2,(pr.a+p.a)/2]);m[key]=null}
   else{if(pr)0;m[key]=st==2&&p.row>=0?p:null;if(st==1||p.row<0)o.push([p.x,p.y,p.a])}}
  for(const k in m){const p=m[k];if(p)o.push([p.x,p.y,p.a])}return o.map(([x,y,a])=>[x-Math.sin(a)*46,y+Math.cos(a)*46,a])}
@@ -226,7 +248,14 @@ const isOut=(d,x,y)=>d.stage.on&&(Math.abs(x)>d.stage.w/2||y>d.stage.f||y<d.stag
 function bounds(d){let a=[-120,-120,120,120];const ad=(x,y,m=0)=>{a=[Math.min(a[0],x-m),Math.min(a[1],y-m),Math.max(a[2],x+m),Math.max(a[3],y+m)]};
  if(d.stage.on){ad(-d.stage.w/2,d.stage.f-d.stage.d);ad(d.stage.w/2,d.stage.f+45)}
  for(const p of place(d))ad(p.x,p.y,48);for(const i of d.items)ad(i.x,i.y,Math.hypot(i.w,i.d)/2);
- for(const g of d.risers){const[c,h]=rAng(d,g);for(const e of[-h,0,h]){ad(...pt(d,rb(d,g),c+e));ad(...pt(d,rad(d,g.k)-g.dp/2,c+e))}}return a}
+ if(d.groups?.length>1)for(const g of d.groups){const co=gcor(g,40),x=co.reduce((a,p)=>a+p[0],0)/4;for(const k of[-1,1])ad(x+k*(g.gn||'').length*10,Math.min(...co.map(p=>p[1]))-45);if(g.out||g.h)co.forEach(p=>ad(...p,20))}
+ for(const q of gs(d))for(const g of q.risers){const[c,h]=rAng(q,g);for(const e of[-h,0,h]){ad(...pt(q,rb(q,g),c+e));ad(...pt(q,rad(q,g.k)-g.dp/2,c+e))}}return a}
+/* caixa do grupo en coordenadas propias, centro e utilidades de grupo */
+function gbox(g,m=60){let b=[1e9,1e9,-1e9,-1e9];for(const p of place1(g)){const[x,y]=unl(g,p.x,p.y);b=[Math.min(b[0],x-m),Math.min(b[1],y-m),Math.max(b[2],x+m),Math.max(b[3],y+m)]}for(const r of g.risers){const[a,h]=rAng(g,r);for(const e of[-h,0,h])for(const q of[rb(g,r),rad(g,r.k)-r.dp/2]){const[x,y]=unl(g,...pt(g,q,a+e));b=[Math.min(b[0],x),Math.min(b[1],y),Math.max(b[2],x),Math.max(b[3],y)]}}return b[0]>1e8?[-60,-g.r0-60,60,-g.r0+60]:b}
+const gcor=(g,m)=>{const b=gbox(g,m);return[[b[0],b[1]],[b[2],b[1]],[b[2],b[3]],[b[0],b[3]]].map(p=>loc(g,...p))};
+const gmid=g=>{const b=gbox(g);return loc(g,(b[0]+b[2])/2,(b[1]+b[3])/2)};
+function setRot(g,v){const[a,b]=gmid(g);g.rot=((v+180)%360+360)%360-180;const[c,d]=gmid(g);g.x+=a-c;g.y+=b-d}
+function growStage(d){if(!d.stage.on)return;let w=d.stage.w/2,t=d.stage.f-d.stage.d,f=d.stage.f;d.groups.forEach(g=>{if(!g.out)for(const[x,y]of gcor(g,45)){w=Math.max(w,Math.abs(x));t=Math.min(t,y)}});d.stage.w=Math.min(4000,Math.ceil(w/5)*10);d.stage.d=Math.min(4000,Math.ceil((f-t)/10)*10)}
 
 /* ---------- debuxo ---------- */
 const PAL={light:{floor:'#ecd8b4',plank:'#d9bf92',ink:'#2a1418',mute:'#8a6a48',steps:['#c9c4c2','#b4aeac','#9e9896','#888280'],edge:'#5d5755',obj:'#fffaf0',ol:'#4a3426',acc:'#a3173f',pod:'#5b0b22'},
@@ -256,9 +285,9 @@ function sym(k,w,d,c){const s=`fill="${c.obj}" stroke="${c.ol}" stroke-width="3"
  case'txt':return`<path d="M${-W*.5} ${-D*.9}H${W*.5}M0 ${-D*.9}V${D}" stroke="${c.ol}" stroke-width="7" fill="none"/>`;}
  return''}
 const OH={gp:100,up:125,hc:95,org:130,hrp:175,timp:85,bd:120,mar:95,vib:90,xyl:90,gls:90,chm:170,gng:170,kit:110,tab:75,std:110,mic:150,amp:55,box:25};
-function scene(d,eye){const f=d.stage.on?d.stage.f:150,back=d.stage.on?f-d.stage.d:Math.min(-700,bounds(d)[1]-60),half=d.stage.on?d.stage.w/2:3000,cy=f+650,F=cy+d.r0,e=eye?430:45;
+function scene(d,eye){const f=d.stage.on?d.stage.f:150,back=d.stage.on?f-d.stage.d:Math.min(-700,bounds(d)[1]-60),half=d.stage.on?d.stage.w/2:3000,cy=f+(d.groups.length>1?950:650),F=cy+d.groups[0].r0,e=eye?430:45;
  const pj=(x,y,z)=>{const k=F/Math.max(60,cy-y);return[x*k,(e-z)*k,k]};
- const ps=place(d).filter(p=>!p.s.off).map(p=>{const b=level(d,p),sit=d.chairs&&!['cb','pc','dr'].includes(p.s.s),h=p.s.h||168;return{...p,b,top:b+(sit?h*.77:h),dep:cy-p.y,key:p.row>=0?p.row:(polar(d,p.x,p.y)[0]-rad(d,0))/d.dr}});
+ const ps=place(d).filter(p=>!p.s.off&&cy-p.y>160).map(p=>{const G=d.groups[p.g],b=level(d,p),sit=G.chairs&&!['cb','pc','dr'].includes(p.s.s),h=p.s.h||168;return{...p,b,top:b+(sit?h*.77:h),dep:cy-p.y,key:p.row>=0?p.row:(polar(G,p.x,p.y)[0]-rad(G,0))/G.dr}});
  for(const p of ps){const hz=p.top-12;p.hid=ps.some(q=>{if(q.dep>p.dep-25)return false;const t=q.dep/p.dep,x=p.x*t,z=e+(hz-e)*t,dx=Math.abs(x-q.x);return z<q.top&&z>q.b&&dx<(z>q.top-24?10:19)})}
  return{f,back,half,cy,e,pj,ps}}
 function frontBounds(d,eye){const g=scene(d,eye);let b=[-150,1e9,150,g.pj(0,g.f,0)[1]+16];const ad=(x,y)=>{b[0]=Math.min(b[0],x);b[2]=Math.max(b[2],x);b[1]=Math.min(b[1],y)};
@@ -270,46 +299,51 @@ function front(d,o){const c=o.pal,g=scene(d,o.eye),{pj}=g,q=(x,y,z)=>{const v=pj
  out.push(pw([q(-g.half,g.back,0),q(g.half,g.back,0),q(g.half,g.f,0),q(-g.half,g.f,0)],`fill="${o.print?'#f1ece4':c.floor}"`));
  let pl='';for(let y=g.back;y<g.f;y+=60)pl+=`M${q(-g.half,y,0)}L${q(g.half,y,0)}`;out.push(`<path d="${pl}" stroke="${o.print?'#ddd3c4':c.plank}" stroke-width="1.500"/>`);
  out.push(pw([q(-g.half,g.f,0),q(g.half,g.f,0),q(g.half,g.f,-14),q(-g.half,g.f,-14)],`fill="${c.ol}"`));
- const Q=[];
- for(const r of d.risers){const[a,h]=rAng(d,r);for(let j=0;j<r.n;j++)Q.push([r.k+j+.5,()=>{const R=rad(d,r.k+j),i=R-r.dp/2,u=R+r.dp/2,z=(j+1)*r.h,on=o.sel===r.id,ar=(rr,zz,x,y)=>Array.from({length:13},(_,m)=>q(...pt(d,rr,x+(y-x)*m/12),zz)),st=`stroke="${on?c.acc:c.edge}" stroke-width="${on?5:1.500}" stroke-linejoin="round"`;
-   let s='';for(const v of[-h,h])s+=pw([q(...pt(d,i,a+v),0),q(...pt(d,u,a+v),0),q(...pt(d,u,a+v),z),q(...pt(d,i,a+v),z)],`fill="${c.edge}" ${st}`);
-   return`<g data-r="${r.id}">${s}${pw([...ar(i,z,a-h,a+h),...ar(u,z,a+h,a-h)],`fill="${c.steps[j]}" ${st}`)}${pw([...ar(i,0,a-h,a+h),...ar(i,z,a+h,a-h)],`fill="${c.steps[3]}" ${st}`)}</g>`}])}
- for(const i of d.items){if(i.k==='txt')continue;Q.push([(polar(d,i.x,i.y)[0]-rad(d,0))/d.dr,()=>{const H=OH[i.k],t=i.rot*Math.PI/180,on=o.sel===i.id,st=`stroke="${on?c.acc:c.ol}" stroke-width="${on?5:2}" stroke-linejoin="round"`,co=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>[i.x+a*i.w/2*Math.cos(t)-b*i.d/2*Math.sin(t),i.y+a*i.w/2*Math.sin(t)+b*i.d/2*Math.cos(t)]);
+ const Q=[],far=d.groups.map((_,i)=>{const l=g.ps.filter(p=>p.g===i);return l.length?l.reduce((a,p)=>a+p.dep,0)/l.length:0});
+ const cube=(co,z0,z1,at,ta)=>{const mx=co.reduce((a,c)=>a+c[0],0)/4,my=co.reduce((a,c)=>a+c[1],0)/4;let s='';co.forEach((a,n)=>{const b=co[(n+1)%4],ex=(a[0]+b[0])/2,ey=(a[1]+b[1])/2;if((ex-mx)*(0-ex)+(ey-my)*(g.cy-ey)>0)s+=pw([q(...a,z0),q(...b,z0),q(...b,z1),q(...a,z1)],at)});return(g.e>z1?pw(co.map(a=>q(...a,z1)),ta||at):'')+s};
+ const D9=d;D9.groups.forEach((d,gi)=>{const H=d.h||0;if(H&&g.ps.some(p=>p.g===gi)){const co=gcor(d,45);if(co.every(c=>g.cy-c[1]>100))Q.push([99,()=>cube(co,0,H,`fill="${o.print?'#cfc4c4':'#3d0a1a'}" stroke="${o.print?'#8d7f80':'#8a5a3a'}" stroke-width="3"`,`fill="${c.floor}"`),gi])}
+ for(const r of d.risers){const[a,h]=rAng(d,r);for(let j=0;j<r.n;j++)Q.push([r.k+j+.5,()=>{const R=rad(d,r.k+j),i=R-r.dp/2,u=R+r.dp/2,z=H+(j+1)*r.h,on=o.sel===r.id,ar=(rr,zz,x,y)=>Array.from({length:13},(_,m)=>q(...pt(d,rr,x+(y-x)*m/12),zz)),st=`stroke="${on?c.acc:c.edge}" stroke-width="${on?5:1.500}" stroke-linejoin="round"`;
+   let s='';for(const v of[-h,h])s+=pw([q(...pt(d,i,a+v),H),q(...pt(d,u,a+v),H),q(...pt(d,u,a+v),z),q(...pt(d,i,a+v),z)],`fill="${c.edge}" ${st}`);
+   return`<g data-r="${r.id}">${s}${pw([...ar(i,z,a-h,a+h),...ar(u,z,a+h,a-h)],`fill="${c.steps[j]}" ${st}`)}${pw([...ar(i,H,a-h,a+h),...ar(i,z,a+h,a-h)],`fill="${c.steps[3]}" ${st}`)}</g>`},gi])}});
+ for(const i of d.items){if(i.k==='txt')continue;let gi=0,bd=1e9;for(const p of g.ps){const e=Math.hypot(p.x-i.x,p.y-i.y);if(e<bd){bd=e;gi=p.g}}const G=d.groups[gi];Q.push([(polar(G,i.x,i.y)[0]-rad(G,0))/G.dr,()=>{const H=OH[i.k],t=i.rot*Math.PI/180,on=o.sel===i.id,st=`stroke="${on?c.acc:c.ol}" stroke-width="${on?5:2}" stroke-linejoin="round"`,co=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>[i.x+a*i.w/2*Math.cos(t)-b*i.d/2*Math.sin(t),i.y+a*i.w/2*Math.sin(t)+b*i.d/2*Math.cos(t)]);
    if(i.k==='mic'||i.k==='std'){const[x,y,k]=pj(i.x,i.y,H),y0=pj(i.x,i.y,0)[1];return`<g data-i="${i.id}"><path d="M${n1(x)} ${n1(y)}V${n1(y0)}" stroke="${on?c.acc:c.ol}" stroke-width="${n1(5*k)}"/>${i.k==='mic'?`<circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(7*k)}" fill="${c.ol}"/>`:`<rect x="${n1(x-24*k)}" y="${n1(y-14*k)}" width="${n1(48*k)}" height="${n1(28*k)}" fill="${c.obj}" ${st}/>`}</g>`}
    let s='';co.forEach((a,n)=>{const b=co[(n+1)%4],mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;if((mx-i.x)*(0-mx)+(my-i.y)*(g.cy-my)>0)s+=pw([q(...a,0),q(...b,0),q(...b,H),q(...a,H)],`fill="${c.obj}" ${st}`)});
    s=(g.e>H?pw(co.map(a=>q(...a,H)),`fill="${c.obj}" ${st}`):'')+s;const[x,y,k]=pj(i.x,i.y+i.d/2,H*.45),nm=O[i.k][2][LG.indexOf(L)];
-   return`<g data-i="${i.id}">${s}<text x="${n1(x)}" y="${n1(y)}" font-size="${n1(Math.min(18,i.w*1.500/nm.length)*k)}" text-anchor="middle" font-weight="600" fill="${c.ol}">${esc(nm)}</text></g>`}])}
- const num={},ix={};place(d).forEach(p=>ix[p.s.id]=num[p.s.s]=(num[p.s.s]||0)+1);
- for(const p of g.ps)Q.push([p.key,()=>{const s=secOf(d,p.s.s),X=p.x,Y=p.y,[x,y,k]=pj(X,Y,p.top),z=v=>pj(X,Y,p.top-v)[1],on=o.sel===p.s.id,y0=pj(X,Y,p.b)[1],m=v=>n1(x+v*k),nm=o.lab!=='s'&&p.s.n?short(p.s.n):o.lab==='n'?String(ix[p.s.id]):pAb(s,p.s),fs=Math.min(15,42/(nm.length*.56))*k;
-   return`<g data-s="${p.s.id}"><path d="M${m(-19)} ${n1(y0)}L${m(-22)} ${n1(z(38))}Q${m(-21)} ${n1(z(27))} ${m(-8)} ${n1(z(25))}H${m(8)}Q${m(21)} ${n1(z(27))} ${m(22)} ${n1(z(38))}L${m(19)} ${n1(y0)}Z" fill="${esc(pCol(s,p.s))}" stroke="${on?c.acc:'#fff'}" stroke-width="${on?6:p.s.lead?0:1.500}"/>${p.s.lead?`<path d="M${m(-8)} ${n1(z(25))}L${n1(x)} ${n1(z(40))}L${m(8)} ${n1(z(25))}" fill="none" stroke="#ffd43b" stroke-width="${n1(4*k)}"/>`:''}<ellipse cx="${n1(x)}" cy="${n1(z(12))}" rx="${n1(9.500*k)}" ry="${n1(12*k)}" fill="#f3e3d0" stroke="#4a3426" stroke-width="1.500"/><text x="${n1(x)}" y="${n1(z(50)+fs*.35)}" font-size="${n1(fs)}" text-anchor="middle" font-weight="600" fill="#fff">${esc(nm)}</text></g>`}]);
- Q.sort((a,b)=>b[0]-a[0]);out.push(Q.map(v=>v[1]()).join(''));
+   return`<g data-i="${i.id}">${s}<text x="${n1(x)}" y="${n1(y)}" font-size="${n1(Math.min(18,i.w*1.500/nm.length)*k)}" text-anchor="middle" font-weight="600" fill="${c.ol}">${esc(nm)}</text></g>`},gi])}
+ const num={},ix={};place(d).forEach(p=>{const k=p.g+p.s.s;ix[p.s.id]=num[k]=(num[k]||0)+1});
+ for(const p of g.ps)Q.push([p.key,()=>{const s=secOf(d.groups[p.g],p.s.s),X=p.x,Y=p.y,[x,y,k]=pj(X,Y,p.top),z=v=>pj(X,Y,p.top-v)[1],on=o.sel===p.s.id,y0=pj(X,Y,p.b)[1],m=v=>n1(x+v*k),nm=o.lab!=='s'&&p.s.n?short(p.s.n):o.lab==='n'?String(ix[p.s.id]):pAb(s,p.s),fs=Math.min(15,42/(nm.length*.56))*k;
+   return`<g data-s="${p.s.id}"><path d="M${m(-19)} ${n1(y0)}L${m(-22)} ${n1(z(38))}Q${m(-21)} ${n1(z(27))} ${m(-8)} ${n1(z(25))}H${m(8)}Q${m(21)} ${n1(z(27))} ${m(22)} ${n1(z(38))}L${m(19)} ${n1(y0)}Z" fill="${esc(pCol(s,p.s))}" stroke="${on?c.acc:'#fff'}" stroke-width="${on?6:p.s.lead?0:1.500}"/>${p.s.lead?`<path d="M${m(-8)} ${n1(z(25))}L${n1(x)} ${n1(z(40))}L${m(8)} ${n1(z(25))}" fill="none" stroke="#ffd43b" stroke-width="${n1(4*k)}"/>`:''}<ellipse cx="${n1(x)}" cy="${n1(z(12))}" rx="${n1(9.500*k)}" ry="${n1(12*k)}" fill="#f3e3d0" stroke="#4a3426" stroke-width="1.500"/><text x="${n1(x)}" y="${n1(z(50)+fs*.35)}" font-size="${n1(fs)}" text-anchor="middle" font-weight="600" fill="#fff">${esc(nm)}</text></g>`},p.g]);
+ Q.sort((a,b)=>far[b[2]]-far[a[2]]||a[2]-b[2]||b[0]-a[0]);out.push(Q.map(v=>v[1]()).join(''));
  for(const p of g.ps)if(p.hid){const[x,y,k]=pj(p.x,p.y,p.top-12);out.push(`<ellipse cx="${n1(x)}" cy="${n1(y)}" rx="${n1(12*k)}" ry="${n1(15*k)}" fill="none" stroke="#fff" stroke-width="5"/><ellipse cx="${n1(x)}" cy="${n1(y)}" rx="${n1(12*k)}" ry="${n1(15*k)}" fill="none" stroke="#e03131" stroke-width="3" stroke-dasharray="6 4"/>`)}
  return out.join('')}
 const short=n=>{const p=n.trim().split(/\s+/);return p[0]+(p[1]?' '+[...p[1]][0]+'.':'')};
 function draw(d,o){const c=o.pal,f=o.flip?-1:1,out=[],P=(x,y)=>n1(x*f)+' '+n1(y*f),X=(x,y)=>[n1(x*f),n1(y*f)];
  const tx=(x,y,s,z,at='')=>`<text x="${n1(x)}" y="${n1(y)}" font-size="${n1(z)}" text-anchor="middle" font-weight="600" ${at}>${esc(s)}</text>`;
- const arc=(r,a,b,m=24)=>Array.from({length:m+1},(_,i)=>P(...pt(d,r,a+(b-a)*i/m))).join('L');
+ let AG=d;const arc=(r,a,b,m=24)=>Array.from({length:m+1},(_,i)=>P(...pt(AG,r,a+(b-a)*i/m))).join('L');
  if(d.stage.on){const s=d.stage,y0=s.f-s.d,[x,y]=X(o.flip?s.w/2:-s.w/2,o.flip?s.f:y0);out.push(`<rect x="${x}" y="${y}" width="${s.w}" height="${s.d}" fill="${c.floor}"/>`);
   let pl='';if(!o.print)for(let i=60;i<s.d;i+=60)pl+=`M${x} ${y+i}h${s.w}`;out.push(`<path d="${pl}" stroke="${c.plank}" stroke-width="1.500"/><rect x="${x}" y="${y}" width="${s.w}" height="${s.d}" fill="none" stroke="${o.print?'#999':c.ol}" stroke-width="4"/>`);
   const[ax,ay]=X(0,s.f+(o.flip?0:0));out.push(tx(ax,ay+(o.flip?-14:34),t('audience'),24,`fill="${o.print?'#666':'#ffd0da'}" letter-spacing="8"`))}
  else out.push(`<rect x="-50000" y="-50000" width="100000" height="100000" fill="${c.floor}"/>`);
+ const many=d.groups.length>1,D9=d;D9.groups.forEach((d,gi)=>{AG=d;
+ if(d.h||d.out||o.grp===gi){const co=gcor(d,55);out.push(`<path d="M${co.map(p=>P(...p)).join('L')}Z" fill="${d.h||d.out?c.floor:'none'}" stroke="${o.grp===gi?c.acc:o.print?'#999':c.ol}" stroke-width="${o.grp===gi?9:4}" ${o.grp===gi?'stroke-dasharray="24 14"':''}/>`)}
  for(const g of[...d.risers].sort((a,b)=>(a.id===o.sel)-(b.id===o.sel))){const[a,h]=rAng(d,g),on=o.sel===g.id;let s='';
   for(let j=0;j<g.n;j++){const q=rad(d,g.k+j);s+=`<path d="M${arc(q-g.dp/2,a-h,a+h,14)}L${arc(q+g.dp/2,a+h,a-h,14)}Z" fill="${c.steps[j]}" stroke="${on?c.acc:c.edge}" stroke-width="${on?6:2.500}"/>`}
   out.push(`<g data-r="${g.id}">${s}</g>`)}
- if(!o.print)d.rows.forEach((r,i)=>{const an=rowAng(d,i),q=rad(d,i),m=r.seats.length?Math.max(Math.abs(an[0]),Math.abs(an.at(-1)))+45/q:120/q;out.push(`<path d="M${arc(q,-m,m,40)}" fill="none" stroke="${o.row===i?c.acc:c.mute}" stroke-width="${o.row===i?5:2}" stroke-dasharray="10 10"/>`)});
- if(d.podium){const[x,y]=X(0,0);out.push(`<rect x="${x-50}" y="${y-50}" width="100" height="100" rx="5" fill="${c.pod}"/>`+tx(x,y+6,t('podium').toUpperCase(),17,'fill="#fff" letter-spacing="1"'))}
+ if(!o.print)d.rows.forEach((r,i)=>{if(!r.seats.length&&many&&gi!==D9.act)return;const an=rowAng(d,i),q=rad(d,i),m=r.seats.length?Math.max(Math.abs(an[0]),Math.abs(an.at(-1)))+45/q:120/q;out.push(`<path d="M${arc(q,-m,m,40)}" fill="none" stroke="${o.row===i&&gi===D9.act?c.acc:c.mute}" stroke-width="${o.row===i&&gi===D9.act?5:2}" stroke-dasharray="10 10"/>`)});
+ if(d.podium){const[x,y]=X(...loc(d,0,0));out.push(`<rect x="${x-50}" y="${y-50}" width="100" height="100" rx="5" fill="${c.pod}"/>`+tx(x,y+6,t('podium').toUpperCase(),17,'fill="#fff" letter-spacing="1"'))}});
  for(const i of d.items){const[x,y]=X(i.x,i.y),on=o.sel===i.id,z=i.k==='txt';
   out.push(`<g data-i="${i.id}" transform="translate(${x} ${y}) rotate(${n1(i.rot+(o.flip&&!z?180:0))})"><rect x="${-i.w/2-8}" y="${-i.d/2-8}" width="${i.w+16}" height="${i.d+16}" rx="8" fill="${on?c.acc+'33':'#0000'}" stroke="${on?c.acc:'none'}" stroke-width="5"/>${z?tx(0,i.d*.32,i.t||t('text'),i.d*.9,`fill="${c.ink}"`):sym(i.k,i.w,i.d,c)}</g>`)}
  const ps=o.ps||place(d);
  for(const[x,y,a]of standsOf(d,ps)){const[u,v]=X(x,y);out.push(`<path transform="translate(${u} ${v}) rotate(${n1(a*180/Math.PI+(o.flip?180:0))})" d="M-22 -4 22 -4 18 6 -18 6Z" fill="${c.ink}" opacity=".75"/>`)}
  const num={},dup={};
- for(const p of ps){const s=secOf(d,p.s.s),[x,y]=X(p.x,p.y),on=o.sel===p.s.id;num[p.s.s]=(num[p.s.s]||0)+1;const lb=o.lab==='n'?String(num[p.s.s]):pAb(s,p.s);
+ for(const p of ps){const G=d.groups[p.g],s=secOf(G,p.s.s),[x,y]=X(p.x,p.y),on=o.sel===p.s.id,nk=p.g+p.s.s;num[nk]=(num[nk]||0)+1;const lb=o.lab==='n'?String(num[nk]):pAb(s,p.s);
   if(o.hide===p.s.id)continue;
-  let g='';if(d.chairs){const k=p.a+(o.flip?Math.PI:0);g+=`<path transform="translate(${x} ${y}) rotate(${n1(k*180/Math.PI)})" d="M-20 -19Q0 -33 20 -19" fill="none" stroke="${c.ink}" stroke-width="5" stroke-linecap="round"/>`}
+  let g='';if(G.chairs){const k=p.a+(o.flip?Math.PI:0);g+=`<path transform="translate(${x} ${y}) rotate(${n1(k*180/Math.PI)})" d="M-20 -19Q0 -33 20 -19" fill="none" stroke="${c.ink}" stroke-width="5" stroke-linecap="round"/>`}
   g+=`<circle cx="${x}" cy="${y}" r="21" fill="${esc(pCol(s,p.s))}" stroke="${on||o.drop===p.s.id?c.acc:p.s.lead?'#ffd43b':'#fff'}" stroke-width="${on||o.drop===p.s.id?9:p.s.lead?6:2}"/>`+tx(x,y+6.500,lb,lb.length>2?14:18,'fill="#fff"');
-  if(o.lab!=='s'&&p.s.n){const nm=short(p.s.n),z=Math.min(16,Math.max(9,(d.fill?85:d.sp*1.05)/(nm.length*.56)));g+=tx(x,y-(d.chairs&&!o.flip?33:26),nm,z,`fill="${c.ink}"`)}
+  if(o.lab!=='s'&&p.s.n){const nm=short(p.s.n),z=Math.min(16,Math.max(9,(G.fill?85:G.sp*1.05)/(nm.length*.56)));g+=tx(x,y-(G.chairs&&!o.flip?33:26),nm,z,`fill="${c.ink}"`)}
   out.push(`<g data-s="${p.s.id}"${p.s.off?' opacity=".3"':''}>${g}</g>`);if(p.s.off)out.push(`<path d="M${x-13} ${y-13}l26 26m0-26l-26 26" stroke="${c.ink}" stroke-width="5" stroke-linecap="round"/>`)}
- if(o.tab==='rows'&&o.sub==='r')d.rows.forEach((r,i)=>{const an=rowAng(d,i),q=rad(d,i),e=(r.seats.length?an.at(-1):0)+62/q,b=(r.seats.length?an[0]:0)-62/q;
+ if(many)d.groups.forEach((g,i)=>{const co=gcor(g,40).map(p=>X(...p)),x=co.reduce((a,p)=>a+p[0],0)/4,y=Math.min(...co.map(p=>p[1]));out.push(tx(x,y-8,g.gn||t('group')+' '+(i+1),o.print?30:36,`fill="${o.grp===i?c.acc:c.ink}" stroke="${c.floor}" stroke-width="9" stroke-linejoin="round" paint-order="stroke"`))});
+ d=D9.groups[D9.act];if(o.tab==='rows'&&o.sub==='r')d.rows.forEach((r,i)=>{const an=rowAng(d,i),q=rad(d,i),e=(r.seats.length?an.at(-1):0)+62/q,b=(r.seats.length?an[0]:0)-62/q;
   for(const[a,n]of[[e,1],[b,-1]]){if(n<0&&!r.seats.length)continue;const[x,y]=X(...pt(d,q,a));out.push(`<g data-add="${i},${n}"><circle cx="${x}" cy="${y}" r="24" fill="${c.obj}" stroke="${c.acc}" stroke-width="4"/><path d="M${x-10} ${y}h20${n>0?`M${x} ${y-10}v20`:''}" stroke="${c.acc}" stroke-width="5"/></g>`)}});
  const g=o.tab==='risers'&&d.risers.find(r=>r.id===o.sel);if(g){const[a,h]=rAng(d,g),q=rad(d,g.k+g.n-1);for(const s of[-1,1]){const[x,y]=X(...pt(d,q+g.dp/2+30,a+s*h*.8));out.push(`<g data-side="${s}"><circle cx="${x}" cy="${y}" r="24" fill="${c.obj}" stroke="${c.acc}" stroke-width="4"/><path d="M${x-10} ${y}h20M${x} ${y-10}v20" stroke="${c.acc}" stroke-width="5"/></g>`)}}
  if(o.ghost){const[x,y]=X(o.ghost.x,o.ghost.y);out.push(`<circle cx="${x}" cy="${y}" r="27" fill="${esc(o.ghost.c)}" stroke="#fff" stroke-width="4" opacity=".9"/>`)}
@@ -321,11 +355,14 @@ let D,docs=store.get('docs',{}),hist=[],hi=-1,ui={tab:'models',sel:null,flip:fal
 const pal=()=>{const a=document.documentElement.dataset.theme;return PAL[a==='dark'||(a!=='light'&&matchMedia('(prefers-color-scheme:dark)').matches)?'dark':'light']};
 const fmt=v=>ui.ft?(v/30.48).toFixed(1)+' ft':(v/100).toFixed(2).replace('.',',')+' m';
 let tm;const toast=s=>{$('#toast').textContent=s;$('#toast').classList.add('on');clearTimeout(tm);tm=setTimeout(()=>$('#toast').classList.remove('on'),2400)};
-function commit(){ensure(D);const j=JSON.stringify(D);if(hist[hi]!==j){hist=hist.slice(0,hi+1);hist.push(j);if(hist.length>120)hist.shift();hi=hist.length-1}save();paint();panel()}
+const A=()=>D.groups[D.act],seatG=id=>D.groups.findIndex(g=>g.rows.some(r=>r.seats.some(s=>s.id===id))||g.free.some(s=>s.id===id));
+function setAct(i){if(i<0||i===D.act||!D.groups[i])return;D.act=i;ui.nsec=null;ui.paint=null;if(ui.ed!=='*dv')ui.ed=null;ui.row=0}
+function commit(){D.groups.forEach(g=>ensure(g));const j=JSON.stringify(D);if(hist[hi]!==j){hist=hist.slice(0,hi+1);hist.push(j);if(hist.length>120)hist.shift();hi=hist.length-1}save();paint();panel()}
 let warned=false;function save(){D.at=Date.now();docs[D.id]=D;const a=store.set('docs',docs)&&store.set('cur',D.id);if(!a&&!warned){warned=true;toast(t('nostore'))}}
-function go(n){if(hi+n<0||hi+n>=hist.length)return;hi+=n;D=JSON.parse(hist[hi]);ui.sel=null;ui.ed=null;save();paint();panel()}
-function load(d){D=d;ensure(D);hist=[JSON.stringify(d)];hi=0;ui.sel=null;ui.ed=null;ui.row=0;V.auto=true;save();paint();panel()}
+function go(n){if(hi+n<0||hi+n>=hist.length)return;hi+=n;D=wrap(JSON.parse(hist[hi]));ui.sel=null;ui.ed=null;ui.grp=false;ui.nsec=null;save();paint();panel()}
+function load(d){D=wrap(d);if(!(D.act<D.groups.length))D.act=0;D.groups.forEach(g=>ensure(g));ui.grp=false;ui.nsec=null;ui.paint=null;hist=[JSON.stringify(d)];hi=0;ui.sel=null;ui.ed=null;ui.row=0;V.auto=true;save();paint();panel()}
 function check(d){ // copia importada: só o que entendemos
+ if(d?.v===1&&Array.isArray(d.groups)&&d.groups.length){const l=d.groups.slice(0,24).map(g=>{const q=wrap(check({...g,v:1,groups:undefined})).groups[0],n=(v,a,z)=>Number.isFinite(+v)?Math.min(z,Math.max(a,+v)):0;return Object.assign(q,{gn:String(g.gn??'').slice(0,40),x:n(g.x,-9e3,9e3),y:n(g.y,-9e3,9e3),rot:n(g.rot,-180,180),h:n(g.h,0,1500),...(g.out?{out:1}:{})})});const m=check({v:1,rows:[],secs:[],name:d.name,stage:d.stage,items:d.items});return{v:1,id:uid(),name:m.name,stage:m.stage,items:m.items,groups:l,act:0}}
  if(!d||d.v!==1||!Array.isArray(d.rows)||!Array.isArray(d.secs))throw 0;const b=base({}),N=(v,q,a=-1e5,z=1e5)=>Number.isFinite(+v)?Math.min(z,Math.max(a,+v)):q,s=v=>String(v??'').slice(0,80),col=v=>/^#[0-9a-f]{6}$/i.test(v)?v:'#555555';
  const se=q=>({id:uid(),s:s(q.s),n:s(q.n),...(q.lead?{lead:1}:{}),...(q.off?{off:1}:{}),...(Array.isArray(q.dv)?{dv:[2,3,4].map((n,i)=>N(q.dv[i],0,0,n-1)|0)}:{}),...(q.h?{h:N(q.h,168,90,230)}:{}),...(q.x!==undefined?{x:N(q.x,0),y:N(q.y,0)}:{})});
  return{...b,name:s(d.name),curve:N(d.curve,1,0,1.4),ap:N(d.ap,170,20,330),sp:N(d.sp,60,40,200),dr:N(d.dr,75,40,300),r0:N(d.r0,300,60,1500),gap:N(d.gap,0,0,300),fill:!!d.fill,chairs:!!d.chairs,pat:['b','r','m'].includes(d.pat)?d.pat:null,rfill:!!d.rfill,podium:!!d.podium,
@@ -335,29 +372,32 @@ function check(d){ // copia importada: só o que entendemos
 
 /* ---------- lenzo ---------- */
 const cv=$('#cv');
-function fit(){const r=cv.getBoundingClientRect(),tight=innerWidth<700&&ui.open&&!(ui.tab==='rows'&&ui.sub==='s'),b=ui.front?frontBounds(D,ui.eye):bounds(tight?{...D,stage:{on:false}}:D);if(!r.width)return;const f=ui.flip?-1:1,w=b[2]-b[0]+50,h=b[3]-b[1]+30,top=ui.front?112:62,bot=54;V.z=Math.min(r.width/w,Math.max(60,r.height-top-bot)/h);V.x=(b[0]+b[2])/2*f;V.y=(b[1]+b[3])/2*f-(top-bot)/2/V.z}
+function fit(){const r=cv.getBoundingClientRect(),tight=innerWidth<700&&ui.open&&!(ui.tab==='rows'&&ui.sub==='s'),b=ui.front?frontBounds(D,ui.eye):bounds(tight?{...D,stage:{on:false}}:D);if(!r.width)return;const f=ui.flip?-1:1,w=b[2]-b[0]+50,h=b[3]-b[1]+30,top=ui.front||D.groups.length>1?112:62,bot=54;V.z=Math.min(r.width/w,Math.max(60,r.height-top-bot)/h);V.x=(b[0]+b[2])/2*f;V.y=(b[1]+b[3])/2*f-(top-bot)/2/V.z}
 function paint(){if(V.auto&&!drag)fit();const r=cv.getBoundingClientRect(),w=r.width/V.z,h=r.height/V.z;cv.setAttribute('viewBox',`${V.x-w/2} ${V.y-h/2} ${w} ${h}`);
- const ps=place(D);cv.innerHTML=`<g font-family="'Rethink Sans',system-ui,sans-serif">`+(ui.front?front:draw)(D,{eye:ui.eye,pal:pal(),flip:ui.flip,lab:ui.lab,sel:ui.sel,tab:ui.tab,sub:ui.sub,row:ui.tab==='rows'&&ui.sub==='r'&&ui.open?ui.row:-1,ps,ghost:drag?.ghost,drop:drag?.drop,hide:drag?.ghost?drag.id:null})+'</g>';
- const st=standsOf(D,ps).length,out=ps.filter(p=>isOut(D,p.x,p.y)).length+D.items.filter(i=>isOut(D,i.x,i.y)).length;
- const no=ps.filter(p=>p.s.off).length,hd=ui.front?scene(D,ui.eye).ps.filter(p=>p.hid).length:0;$('#info').innerHTML=ps.length?ui.front?(hd?`<b>${t('hid')}: ${hd}</b>`:t('seen')):`${no?`${ps.length-no}/`:''}${ps.length} ${t('people')} · ${D.rows.filter(r=>r.seats.length).length} ${t('nrows')}${st?` · ${st} ${t('stands')}`:''}${out?`<b>${out} ${t('out')}</b>`:''}`:t('empty');if(ui.tab==='secs'&&ui.ed==='*dv'&&ui.open&&!ui.sel&&D.secs.some(c=>c.dv>1))$('#info').innerHTML=`<b>${t('dvhint')}</b>`;
+ const ps=place(D);cv.innerHTML=`<g font-family="'Rethink Sans',system-ui,sans-serif">`+(ui.front?front:draw)(D,{eye:ui.eye,pal:pal(),flip:ui.flip,lab:ui.lab,sel:ui.sel,tab:ui.tab,sub:ui.sub,row:ui.tab==='rows'&&ui.sub==='r'&&ui.open?ui.row:-1,grp:ui.grp&&ui.open?D.act:-1,ps,ghost:drag?.ghost,drop:drag?.drop,hide:drag?.ghost?drag.id:null})+'</g>';
+ const st=standsOf(D,ps).length,out=ps.filter(p=>!D.groups[p.g].out&&isOut(D,p.x,p.y)).length+D.items.filter(i=>isOut(D,i.x,i.y)).length;
+ const no=ps.filter(p=>p.s.off).length,hd=ui.front?scene(D,ui.eye).ps.filter(p=>p.hid).length:0;$('#info').innerHTML=ps.length?ui.front?(hd?`<b>${t('hid')}: ${hd}</b>`:t('seen')):`${no?`${ps.length-no}/`:''}${ps.length} ${t('people')} · ${D.groups.length>1?`${D.groups.length} ${t('groups')}`:`${D.rows.filter(r=>r.seats.length).length} ${t('nrows')}`}${st?` · ${st} ${t('stands')}`:''}${out?`<b>${out} ${t('out')}</b>`:''}`:t('empty');if(ui.tab==='secs'&&ui.ed==='*dv'&&ui.open&&!ui.sel&&D.secs.some(c=>c.dv>1))$('#info').innerHTML=`<b>${t('dvhint')}</b>`;if(ui.grp&&ui.open&&!ui.front)$('#info').innerHTML=`<b>${t('gmove')}</b>`;
  cv.setAttribute('aria-label',$('#info').textContent);
  $('#undo').disabled=hi<1;$('#redo').disabled=hi>=hist.length-1;if(document.activeElement!==$('#title'))$('#title').value=D.name}
 const world=e=>{const r=cv.getBoundingClientRect(),f=ui.flip?-1:1;return[(V.x+(e.clientX-r.left-r.width/2)/V.z)*f,(V.y+(e.clientY-r.top-r.height/2)/V.z)*f]};
 const near=(x,y,not,m)=>{let b=null,q=m??Math.max(26,15/V.z);for(const p of place(D)){const e=Math.hypot(p.x-x,p.y-y);if(p.s.id!==not&&e<q){q=e;b=p}}return b};
 const take=id=>{for(const r of D.rows){const i=r.seats.findIndex(s=>s.id===id);if(i>=0)return r.seats.splice(i,1)[0]}const i=D.free.findIndex(s=>s.id===id);if(i>=0){const{x,y,...s}=D.free.splice(i,1)[0];return s}};
-const findSeat=id=>D.rows.flatMap(r=>r.seats).concat(D.free).find(s=>s.id===id);
+const findSeat=id=>D.groups.flatMap(g=>g.rows.flatMap(r=>r.seats).concat(g.free)).find(s=>s.id===id);
 const ptr=new Map();let pinch=null;
+const addSec=(gi,k,from)=>{const G=D.groups[gi];if(!G.secs.some(c=>c.k===k))G.secs.push({...secOf(D.groups[from],k),man:{},dv:1})};
 function addTo(i,n){const r=D.rows[i];if(n>0){const l=r.seats.at(-1);r.seats.push(seat(l?l.s:D.secs[0]?.k||'S'));if(!D.secs.length)D.secs.push(sec('S'))}else r.seats.pop();D.pat=null;if(D.rfill)cover(D)}
 function turn(c,q,n){const v=[...(q.dv||[0,0,0])];v[n-2]=(v[n-2]+1)%n;q.dv=v;c.man={...c.man,[n]:1}}
-function brush(x,y){const p=near(x,y);if(p&&p.s.s!==ui.paint){p.s.s=ui.paint;D.pat=null;drag.moved=true;paint()}}
+function brush(x,y){const p=near(x,y);if(p&&p.g===D.act&&p.s.s!==ui.paint){p.s.s=ui.paint;D.pat=null;drag.moved=true;paint()}}
 cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,e);
- if(ptr.size===2){if(drag?.type==='riser'||drag?.type==='item'||drag?.type==='paint')D=JSON.parse(hist[hi]);drag=null;const[a,b]=[...ptr.values()];pinch={d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY),z:V.z,x:V.x,y:V.y,mx:(a.clientX+b.clientX)/2,my:(a.clientY+b.clientY)/2};return}
+ if(ptr.size===2){if(drag?.type==='riser'||drag?.type==='item'||drag?.type==='grp'||drag?.type==='paint')D=wrap(JSON.parse(hist[hi]));drag=null;const[a,b]=[...ptr.values()];pinch={d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY),z:V.z,x:V.x,y:V.y,mx:(a.clientX+b.clientX)/2,my:(a.clientY+b.clientY)/2};return}
  if(ptr.size>2)return;
  const[x,y]=world(e),h=e.target.closest('[data-add],[data-side],[data-s],[data-i],[data-r]')?.dataset||{};drag={x,y,cx:e.clientX,cy:e.clientY,vx:V.x,vy:V.y,type:'pan'};
  if(h.add||h.side){drag={...drag,type:'btn',h};return}
+ if(ui.grp&&!ui.front){let i=near(x,y)?.g??-1;if(i<0)i=D.groups.findIndex(g=>{const[a,b]=unl(g,x,y),q=gbox(g);return a>q[0]&&a<q[2]&&b>q[1]&&b<q[3]});if(i>=0){setAct(i);Object.assign(drag,{type:'grp',id:null,ox:D.x-x,oy:D.y-y});paint();panel()}return}
  if(!ui.front&&ui.tab==='secs'&&ui.paint&&!ui.sel){if(near(x,y)){drag.type='paint';brush(x,y)}return}
  if(ui.front){drag.id=h.s||h.i||h.r||null;drag.tapF=h.r;return}
- if(ui.tab==='names'&&ui.att&&!ui.sel){const p=near(x,y);if(p){drag.type='att';drag.id=p.s.id}return}
+ if(ui.tab==='names'&&ui.att&&!ui.sel){const p=near(x,y);if(p){setAct(p.g);drag.type='att';drag.id=p.s.id}return}
+ if(h.r)setAct(D.groups.findIndex(g=>g.risers.some(q=>q.id===h.r)));else if(ui.tab!=='risers'){const q=near(x,y);if(q)setAct(q.g)}
  const rg=h.r&&D.risers.find(g=>g.id===h.r);
  if(ui.tab==='risers'){let g=rg;if(!g){const[q,a]=polar(D,x,y);g=D.risers.find(g=>{const[c,w]=rAng(D,g);return Math.abs(a-c)<=w&&q>rad(D,g.k)-g.dp/2&&q<rb(D,g)})}
   if(g){const[q,a]=polar(D,x,y);Object.assign(drag,{type:'riser',id:g.id,q,a,k:g.k,s:g.s});return}}
@@ -371,6 +411,7 @@ cv.addEventListener('pointermove',e=>{if(!ptr.has(e.pointerId))return;ptr.set(e.
  if(!drag.moved&&Math.hypot(e.clientX-drag.cx,e.clientY-drag.cy)<7)return;drag.moved=true;
  if(drag.type==='pan'){V.auto=false;V.x=drag.vx-(e.clientX-drag.cx)/V.z;V.y=drag.vy-(e.clientY-drag.cy)/V.z}
  else if(drag.type==='seat'){const s=findSeat(drag.id),gx=x+drag.ox,gy=y+drag.oy;drag.ghost={x:gx,y:gy,c:pCol(secOf(D,s.s),s)};drag.drop=near(gx,gy,drag.id,24)?.s.id}
+ else if(drag.type==='grp'){D.x=Math.round(x+drag.ox);D.y=Math.round(y+drag.oy);if(Math.abs(D.x)<15&&!D.rot)D.x=0}
  else if(drag.type==='item'){const i=D.items.find(i=>i.id===drag.id);i.x=x+drag.ox;i.y=y+drag.oy;ui.sel=i.id}
  else if(drag.type==='riser'){const g=D.risers.find(g=>g.id===drag.id),[q,a]=polar(D,x,y);ui.sel=g.id;D.rfill=false;g.k=Math.max(0,Math.min(Math.max(0,D.rows.length-g.n),drag.k+Math.round((q-drag.q)/D.dr)));let c=drag.s/rb(D,{...g,k:drag.k})+a-drag.a;const w=rAng(D,g)[1],Q=rb(D,g);
   let best=22/Q;for(const o of D.risers)if(o!==g&&o.k<g.k+g.n&&g.k<o.k+o.n){const[oc,ow]=rAng(D,o);for(const v of[oc+ow+w,oc-ow-w])if(Math.abs(v-c)<best){best=Math.abs(v-c);c=v}}
@@ -378,16 +419,17 @@ cv.addEventListener('pointermove',e=>{if(!ptr.has(e.pointerId))return;ptr.set(e.
  paint()});
 function end(e){if(!ptr.delete(e.pointerId))return;if(pinch){if(ptr.size<2)pinch=null;drag=null;return}
  const g=drag;drag=null;if(!g)return;const cancel=e.type==='pointercancel';
- if(cancel){if(g.moved&&g.type!=='pan')D=JSON.parse(hist[hi]);paint();return}
+ if(cancel){if(g.moved&&g.type!=='pan')D=wrap(JSON.parse(hist[hi]));paint();return}
  if(g.type==='btn'){if(g.h.add){const[i,n]=g.h.add.split(',').map(Number);ui.row=i;addTo(i,n)}else{const r=D.risers.find(r=>r.id===ui.sel),n={...r,id:uid(),s:r.s+r.w*g.h.side};if(!D.risers.some(o=>o.k===n.k&&Math.abs(o.s-n.s)<n.w*.5)){D.risers.push(n);D.rfill=false}ui.sel=D.risers.find(o=>o.k===n.k&&Math.abs(o.s-n.s)<n.w*.5).id}commit();return}
  if(g.type==='paint'){if(g.moved)commit();return}
  if(g.type==='att'){if(!g.moved){const q=findSeat(g.id);q.off=q.off?0:1;commit()}return}
- if(!g.moved){const id=g.id||g.tapR||null;if(ui.tab==='secs'&&ui.ed==='*dv'&&!ui.sel){const q=id&&findSeat(id),c=q&&secOf(D,q.s);if(q&&nDv(c)>1){turn(c,q,nDv(c));commit();return}}if(g.tapR||g.tapF&&g.id===g.tapF)ui.tab='risers';ui.sel=id;ui.ed=null;ui.file=false;if(id)ui.open=true;paint();panel();return}
+ if(g.type==='grp'&&!g.moved)return;if(!g.moved){const id=g.id||g.tapR||null;if(id){const k=seatG(id);if(k>=0)setAct(k);else setAct(D.groups.findIndex(q=>q.risers.some(z=>z.id===id)))}if(!ui.front||id)ui.grp=false;if(ui.tab==='secs'&&ui.ed==='*dv'&&!ui.sel){const q=id&&findSeat(id),c=q&&secOf(D,q.s);if(q&&nDv(c)>1){turn(c,q,nDv(c));commit();return}}if(g.tapR||g.tapF&&g.id===g.tapF)ui.tab='risers';ui.sel=id;ui.ed=null;ui.file=false;if(id)ui.open=true;paint();panel();return}
  if(g.type==='seat'){const{x,y}=g.ghost,o=g.drop&&findSeat(g.drop),s=findSeat(g.id);
-  if(o){for(const c of D.secs)if((c.k===s.s||c.k===o.s)&&(s.dv||'')+''!==(o.dv||'')+'')c.man={2:1,3:1,4:1};for(const k of['s',...FLD]){const v=s[k];s[k]=o[k];o[k]=v}if(s.s!==o.s)D.pat=null;ui.sel=o.id}
-  else{const from=D.rows.findIndex(r=>r.seats.includes(s)),m=take(g.id),[q,a]=polar(D,x,y),i=Math.round((q-rad(D,0))/D.dr);let ok=false;
-   if(i>=0&&i<D.rows.length&&Math.abs(q-rad(D,i))<Math.min(D.dr/2,45)){const an=rowAng(D,i),R=D.rows[i].seats,lim=100/rad(D,i);if(!R.length||a>an[0]-lim&&a<an.at(-1)+lim){let j=R.length?an.findIndex(v=>v>a):0;if(j<0)j=R.length;R.splice(j,0,m);ok=true}}
-   if(!ok)D.free.push({...m,x,y});if(!ok||from!==i)D.pat=null;ui.sel=g.id}
+  if(o){for(const c of D.secs)if((c.k===s.s||c.k===o.s)&&(s.dv||'')+''!==(o.dv||'')+'')c.man={2:1,3:1,4:1};for(const k of['s',...FLD]){const v=s[k];s[k]=o[k];o[k]=v}const ga=seatG(s.id),gb=seatG(o.id);if(ga!==gb){addSec(ga,s.s,gb);addSec(gb,o.s,ga);D.groups[ga].pat=D.groups[gb].pat=null;setAct(gb)}if(s.s!==o.s)D.pat=null;ui.sel=o.id}
+  else{const from=D.rows.findIndex(r=>r.seats.includes(s)),ga=D.act,m=take(g.id);let ok=false;
+   for(const gi of[ga,...D.groups.keys()]){if(ok)break;const G=D.groups[gi],[q,a]=polar(G,x,y),i=Math.round((q-rad(G,0))/G.dr);
+    if(i>=0&&i<G.rows.length&&Math.abs(q-rad(G,i))<Math.min(G.dr/2,45)){const an=rowAng(G,i),R=G.rows[i].seats,lim=100/rad(G,i);if(!R.length||a>an[0]-lim&&a<an.at(-1)+lim){let j=R.length?an.findIndex(v=>v>a):0;if(j<0)j=R.length;R.splice(j,0,m);ok=true;if(gi!==ga||from!==i)G.pat=null;if(gi!==ga){addSec(gi,m.s,ga);D.pat=null;setAct(gi)}}}}
+   if(!ok){const[u,v]=unl(A(),x,y);D.free.push({...m,x:u,y:v});D.pat=null}ui.sel=g.id}
   commit()}
  else if(g.type!=='pan')commit()}
 cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
@@ -403,7 +445,7 @@ const stp=(a,v,n)=>`<span class="st"><button data-a="${a}" data-v="${esc(v)}" da
 const FM={m:fmt,p:v=>Math.round(v*100)+' %',g:v=>Math.round(v)+'°'};
 const sl=(k,l,v,a,b,s,f='m')=>`<label class="sl">${l}<b>${FM[f](v)}</b><input type="range" id="s-${k}" data-k="${k}" data-f="${f}" min="${a}" max="${b}" step="${s}" value="${v}"></label>`;
 const secs=(a,cur)=>`<div class="chips">${D.secs.map(s=>`<button class="dot ${cur===s.k?'on':''}" style="background:${esc(s.col)}" data-a="${a}" data-v="${esc(s.k)}" aria-label="${esc(sName(s))}">${esc(sAb(s))}</button>`).join('')}</div>`;
-const thumbs={};function thumb(k){if(thumbs[k])return thumbs[k];const d=TPL[k](),p=place(d),b=bounds({...d,stage:{on:false}});const f=d.risers.map(g=>{const[a,h]=rAng(d,g),A=[rad(d,g.k)-g.dp/2,rb(d,g)],q=(r,x)=>pt(d,r,x).map(n1).join(' ');return`<path d="M${q(A[0],a-h)}L${q(A[1],a-h)}L${q(A[1],a+h)}L${q(A[0],a+h)}Z" fill="#8884"/>`}).join('');
+const thumbs={};function thumb(k){if(thumbs[k])return thumbs[k];const d=wrap(TPL[k]()),p=place(d),b=bounds({...d,stage:{on:false}});const f=d.groups.flatMap(d=>d.risers.map(g=>{const[a,h]=rAng(d,g),A=[rad(d,g.k)-g.dp/2,rb(d,g)],q=(r,x)=>pt(d,r,x).map(n1).join(' ');return`<path d="M${q(A[0],a-h)}L${q(A[1],a-h)}L${q(A[1],a+h)}L${q(A[0],a+h)}Z" fill="#8884"/>`})).join('');
  return thumbs[k]=`<svg viewBox="${b[0]} ${b[1]} ${b[2]-b[0]} ${b[3]-b[1]}">${f}${d.items.map(i=>`<rect x="${-i.w/2}" y="${-i.d/2}" width="${i.w}" height="${i.d}" rx="12" fill="#8886" transform="translate(${n1(i.x)} ${n1(i.y)}) rotate(${i.rot})"/>`).join('')}${p.map(q=>`<circle cx="${n1(q.x)}" cy="${n1(q.y)}" r="29" fill="${S[q.s.s][1]}"/>`).join('')}${d.podium?'<rect x="-45" y="-45" width="90" height="90" rx="8" fill="currentColor"/>':''}</svg>`}
 const head=(h,a='desel')=>`<div class="r"><h2>${h}</h2><button class="x" data-a="${a}" aria-label="✕">✕</button></div>`;
 const cur=()=>D.risers.find(g=>g.id===ui.sel);
@@ -413,7 +455,8 @@ function body(){
  if(s){const p=place(D).find(p=>p.s===s),lv=level(D,p);return head(`${esc(sName(secOf(D,s.s)))}${p.row>=0?` <span class="hint">${t('row')} ${p.row+1}${lv?` · +${fmt(lv)}`:''}</span>`:''}`)+`<div class="r"><button class="x" data-a="step" data-v="-1" aria-label="${t('prev')}">‹</button><input type="text" id="sname" placeholder="${t('nameph')}" value="${esc(s.n)}" maxlength="60" autocomplete="off"><input type="text" id="sh" inputmode="numeric" maxlength="3" placeholder="cm" aria-label="${t('height')} (cm)" value="${s.h||''}" style="width:62px;flex:none"><button class="x" data-a="step" data-v="1" aria-label="${t('next')}">›</button></div>${secs('seatsec',s.s)}<div class="r"><span class="hint">Divisi</span>${[2,3,4].map(n=>`<button class="btn grow ${nDv(secOf(D,s.s))===n?'on':''}" style="padding:0 4px" data-a="turn" data-n="${n}"><span style="font-weight:400">${n} ›</span> ${esc(pAb(secOf(D,s.s),s,n))}</button>`).join('')}</div><div class="r">${btn('lead',t('lead'),s.lead?'on':'')}${btn('off',t('off'),s.off?'on':'')}<span class="grow"></span>${btn('delseat',t('del'),'d')}</div>`}
  const i=ui.sel&&D.items.find(i=>i.id===ui.sel);
  if(i)return head(O[i.k][2][LG.indexOf(L)])+(i.k==='txt'?`<input type="text" id="itext" value="${esc(i.t)}" placeholder="${t('text')}" maxlength="60">`:'')+`<div class="g2">${sl('i.rot',t('rot'),((i.rot+180)%360+360)%360-180,-180,180,5,'g')}${sl('i.w',t('width'),i.w,20,Math.max(400,i.w),5)}${sl('i.d',i.k==='txt'?t('height'):t('depth'),i.d,15,Math.max(400,i.d),5)}</div><div class="r">${btn('r45','↻ 45°')}${btn('dupitem',t('dup'))}<span class="grow"></span>${btn('delitem',t('del'),'d')}</div>`;
- if(ui.tab==='models')return`<div class="tpl">${Object.keys(M).map(k=>`<button data-a="tpl" data-v="${k}">${thumb(k)}${M[k][LG.indexOf(L)]}</button>`).join('')}</div>`;
+ if(ui.grp&&D.groups.length>1)return head(esc(D.gn||t('group')+' '+(D.act+1)),'grpx')+`<input type="text" id="gname" maxlength="40" value="${esc(D.gn)}" placeholder="${t('group')} ${D.act+1}" aria-label="${t('lname')}"><div class="g2">${sl('G.rot',t('rot'),D.rot||0,-180,180,5,'g')}${sl('G.h',t('lift'),D.h||0,0,600,10)}</div><div class="r">${btn('gface',t('face'),'grow')}${btn('gout',t('offst'),D.out?'on grow':'grow')}</div><div class="r">${btn('gdup',t('dup'))}<span class="grow"></span>${btn('gdel',t('del'),'d')}</div>`;
+ if(ui.tab==='models')return`<div class="r">${seg('tmode',ui.add?1:0,[[0,t('repl')],[1,t('addg')]])}</div><div class="tpl">${Object.keys(M).map(k=>`<button data-a="tpl" data-v="${k}">${thumb(k)}${M[k][LG.indexOf(L)]}</button>`).join('')}</div>`;
  if(ui.tab==='secs'&&ui.ed==='*dv'){const o=[[1,'Tutti'],[2,2],[3,3],[4,4]],al=D.secs.length&&D.secs.every(c=>nDv(c)===nDv(D.secs[0]))?nDv(D.secs[0]):0;
   return`<div class="r"><h2 style="flex:none">Divisi</h2>${seg('dvall',al,o)}<button class="x" data-a="edx" aria-label="✕">✕</button></div><div class="sec dv">${D.secs.map(c=>{const n=nDv(c),q=ofSec(D,c.k);return`<div class="r"><span class="grow" style="font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(sName(c))}${n>1?` <span class="hint">${Array.from({length:n},(_,p)=>q.filter(s=>part(c,s)===p).length).join('+')}</span>`:''}</span><div class="seg" style="width:190px;flex:none">${o.map(([v,l])=>`<button data-a="dv" data-v="${esc(c.k)}" data-n="${v}" class="${n===v?'on':''}" aria-pressed="${n===v}">${l}</button>`).join('')}</div></div>`}).join('')}</div><div class="r"><select id="dvm" class="grow" aria-label="${t('dvsplit')}"><option value="">${t('dvsplit')}</option>${['c','f','a'].map(m=>`<option value="${m}">${t('dv'+m)}</option>`).join('')}</select>${btn('dvg',t('dvg'))}</div>`}
  if(ui.tab==='secs'){const e=ui.ed&&D.secs.find(c=>c.k===ui.ed);
@@ -437,19 +480,21 @@ let lastKey='';
 function panel(){const k=[ui.tab,ui.sub,ui.file,ui.ed,ui.sel].join();const top=k===lastKey?$('#panel').scrollTop:0;lastKey=k;
  const a=document.activeElement?.id;const sx=$('.chips')?.scrollLeft;$('#panel').hidden=!ui.open;$('#panel').innerHTML=body();$('#panel').scrollTop=top;if(k===lastKey&&$('.chips')&&sx)$('.chips').scrollLeft=sx;if(a&&a.startsWith('s-'))document.getElementById(a)?.focus();
  $('#tabs').innerHTML=Object.keys(IC).map(k=>`<button data-t="${k}" class="${ui.tab===k&&ui.open&&!ui.file?'on':''}"><svg viewBox="0 0 24 24">${IC[k]}</svg>${t(k)}</button>`).join('');
+ $('#groups').innerHTML=D.groups.length>1?D.groups.map((g,i)=>`<button data-g="${i}" class="${i===D.act?'on':''}">${esc(g.gn||t('group')+' '+(i+1))}</button>`).join('')+`<button data-g="+" aria-label="${t('addg')}">+</button>`:'';{const w=$('#groups'),a=w.querySelector('.on');if(a)w.scrollLeft=a.offsetLeft-8}
  $('#views').innerHTML=`<div class="seg">${[[0,'cond'],[1,'mus'],[2,'pub']].map(([v,l])=>`<button data-flip="${v}" class="${(ui.front?2:+ui.flip)===v?'on':''}">${t(l)}</button>`).join('')}</div><div class="col"><div class="seg"><button class="cy" data-cyc>${t({s:'lsec',n:'lname',b:'lboth'}[ui.lab])} ▾</button></div>${ui.front?`<div class="seg">${[[0,'stalls'],[1,'box']].map(([v,l])=>`<button data-eye="${v}" class="${ui.eye===v?'on':''}">${t(l)}</button>`).join('')}</div>`:''}</div>`}
-$('#tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;const same=ui.tab===b.dataset.t&&!ui.sel&&!ui.file&&!ui.ed;ui.open=same?!ui.open:true;ui.tab=b.dataset.t;ui.sel=null;ui.ed=null;ui.file=false;ui.paint=null;ui.att=false;panel();paint()};
+$('#tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;const same=ui.tab===b.dataset.t&&!ui.sel&&!ui.file&&!ui.ed;ui.open=same?!ui.open:true;ui.tab=b.dataset.t;ui.sel=null;ui.ed=null;ui.file=false;ui.paint=null;ui.att=false;ui.grp=false;panel();paint()};
+$('#groups').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;const v=b.dataset.g;if(ui.tab==='names'&&!ui.sel)applyNames();ui.sel=null;ui.file=false;if(v==='+'){ui.grp=false;ui.tab='models';ui.add=true;ui.open=true}else if(+v===D.act)ui.grp=!(ui.grp&&ui.open),ui.open=true;else setAct(+v);quiet();panel()};
 $('#views').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.flip){const f=b.dataset.flip,w=ui.flip;ui.flip=f==='1';if(ui.front!==(f==='2'))V.auto=true;ui.front=f==='2';if(w!==ui.flip){V.x=-V.x;V.y=-V.y}}else if(b.dataset.eye){ui.eye=+b.dataset.eye;V.auto=true}else ui.lab={s:'n',n:'b',b:'s'}[ui.lab];panel();paint()};
 /* reguladores */
 function setk(k,v){const[o,p]=k.includes('.')?k.split('.'):[null,k];
  if(!o){D[p]=v;if(p==='ap')D.rows.forEach(r=>{if(D.fill&&r.ap!=null)r.ap=Math.min(r.ap,v)});if(p==='dr'&&D.rfill)D.risers.forEach(g=>g.dp=v)}
- else if(o==='stage')D.stage[p]=v;else if(o==='row')D.rows[ui.row][p]=v;else if(o==='g'){const g=cur();if(g)g[p]=v}else if(o==='i'){const i=D.items.find(i=>i.id===ui.sel);if(i)i[p]=v}
+ else if(o==='G'){if(p==='rot')setRot(A(),v);else D[p]=v;return}else if(o==='stage')D.stage[p]=v;else if(o==='row')D.rows[ui.row][p]=v;else if(o==='g'){const g=cur();if(g)g[p]=v}else if(o==='i'){const i=D.items.find(i=>i.id===ui.sel);if(i)i[p]=v}
  if(D.rfill&&(!o||o==='row'))cover(D)}
 $('#panel').addEventListener('input',e=>{const el=e.target;if(el.dataset.k){el.parentNode.querySelector('b').textContent=FM[el.dataset.f](+el.value);setk(el.dataset.k,+el.value);paint()}
- else if(el.id==='sname'){const s=findSeat(ui.sel);if(s){s.n=el.value;paint()}}else if(el.id==='sh'){const s=findSeat(ui.sel),v=+el.value;if(s){if(v>=90&&v<=230)s.h=v;else delete s.h;paint()}}else if(el.id==='itext'){const i=D.items.find(i=>i.id===ui.sel);i.t=el.value;i.w=Math.max(40,el.value.length*i.d*.5);paint()}
+ else if(el.id==='sname'){const s=findSeat(ui.sel);if(s){s.n=el.value;paint()}}else if(el.id==='sh'){const s=findSeat(ui.sel),v=+el.value;if(s){if(v>=90&&v<=230)s.h=v;else delete s.h;paint()}}else if(el.id==='gname'){D.gn=el.value;paint()}else if(el.id==='itext'){const i=D.items.find(i=>i.id===ui.sel);i.t=el.value;i.w=Math.max(40,el.value.length*i.d*.5);paint()}
  else if(['ename','eab','ecol'].includes(el.id)){const c=D.secs.find(c=>c.k===ui.ed);if(c){c[{ename:'name',eab:'ab',ecol:'col'}[el.id]]=el.value;paint()}}});
 const quiet=()=>{const j=JSON.stringify(D);if(hist[hi]!==j){hist=hist.slice(0,hi+1);hist.push(j);hi=hist.length-1}save();paint()};
-$('#panel').addEventListener('change',e=>{const el=e.target;if(el.id==='addsec'){let k=el.value;if(!k)return;if(k==='*')k='x'+uid();const c=sec(k);if(!S[k]){c.name=t('lsec');c.ab='?';ui.ed=k}D.secs.push(c);commit()}else if(el.id==='dvm'){if(!el.value)return;D.dvm=el.value;for(const c of D.secs){if(nDv(c)>1&&c.man)delete c.man[nDv(c)];spread(D,c,autoN(c))}commit()}else if(el.id!=='names')quiet()});
+$('#panel').addEventListener('change',e=>{const el=e.target;if(el.id==='addsec'){let k=el.value;if(!k)return;if(k==='*')k='x'+uid();const c=sec(k);if(!S[k]){c.name=t('lsec');c.ab='?';ui.ed=k}D.secs.push(c);commit()}else if(el.id==='dvm'){if(!el.value)return;D.dvm=el.value;for(const c of D.secs){if(nDv(c)>1&&c.man)delete c.man[nDv(c)];spread(A(),c,autoN(c))}commit()}else if(el.id!=='names')quiet()});
 $('#panel').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='sname'){e.preventDefault();quiet();act('step','1');$('#sname')?.focus()}});
 $('#panel').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)act(b.dataset.a,b.dataset.v,+b.dataset.n)});
 function rows(n){while(D.rows.length<n)D.rows.push({seats:[]});while(D.rows.length>n){const r=D.rows.pop();if(D.rows.length)D.rows.at(-1).seats.push(...r.seats)}}
@@ -458,16 +503,25 @@ function act(a,v,n){const i=D.items.find(i=>i.id===ui.sel),g=cur(),s=ui.sel&&fin
  case'desel':ui.sel=null;paint();return panel();
  case'edx':ui.ed=null;paint();return panel();
  case'file':ui.file=false;return panel();
- case'tpl':{const d=TPL[v]();d.id=D.id;d.name=!D.name||SMP.includes(D.name)||Object.values(M).some(m=>m.includes(D.name))?M[v][LG.indexOf(L)]:D.name;D=d;V.auto=true;ui.nsec=null;ui.paint=null;commit();return toast(t('loaded'))}
- case'pat':D.pat=v||null;settle(D);break;
- case'nrow':{const m=D.rows.length+n;if(m<1||m>14)return;rows(m);if(D.pat)settle(D);else if(D.rfill)cover(D);break}
+ case'tmode':ui.add=v==='1';return panel();
+ case'tpl':{V.auto=true;ui.nsec=null;ui.paint=null;const nm=M[v][LG.indexOf(L)],isM=q=>!q||SMP.includes(q)||Object.values(M).some(m=>m.includes(q)),d=wrap(TPL[v]());
+  if(v==='gr'||!ui.add&&D.groups.length<2){d.id=D.id;d.name=isM(D.name)?nm:D.name;D=d;ui.add=false;ui.grp=false;commit();return toast(t('loaded'))}
+  const g=d.groups[0];g.podium=false;if(!ui.add){const o=A(),[a,b]=gmid(o);Object.assign(g,{rot:o.rot,h:o.h,gn:isM(o.gn)?nm:o.gn,podium:o.podium,x:o.x,y:o.y,...(o.out?{out:1}:{})});if(!o.podium){const[c,e]=gmid(g);g.x+=a-c;g.y+=b-e}D.groups[D.act]=g;commit();return toast(t('loaded'))}
+  if(D.groups.length>=24)return;if(D.groups.length===1&&!D.gn)D.gn=isM(D.name)?D.name||t('group')+' 1':t('group')+' 1';let n=2;g.gn=nm;while(D.groups.some(q=>q.gn===g.gn))g.gn=nm+' '+n++;
+  const b=bounds({...D,stage:{on:false}});g.x=0;g.y=0;g.y=b[1]-40-Math.max(...gcor(g,40).map(p=>p[1]));D.groups.push(g);setAct(D.groups.length-1);growStage(D);ui.add=false;ui.grp=true;commit();return}
+ case'grpx':ui.grp=false;paint();return panel();
+ case'gface':{const o=D.groups.find(q=>q.podium&&q!==A()),[tx,ty]=o?loc(o,0,0):[0,0],[x,y]=gmid(A());setRot(A(),Math.round(Math.atan2(x-tx,ty-y)*180/Math.PI));break}
+ case'gout':D.out=D.out?0:1;break;
+ case'gdup':{const g=JSON.parse(JSON.stringify(A())),re=q=>q.id=uid();g.rows.forEach(q=>q.seats.forEach(re));g.free.forEach(re);g.risers.forEach(re);g.podium=false;g.gn=(g.gn||t('group'))+' ('+t('copy').toLowerCase()+')';g.x+=80;g.y-=80;D.groups.push(g);setAct(D.groups.length-1);break}
+ case'gdel':D.groups.splice(D.act,1);D.act=0;ui.nsec=null;ui.grp=D.groups.length>1;break; case'pat':D.pat=v||null;settle(A());break;
+ case'nrow':{const m=D.rows.length+n;if(m<1||m>14)return;rows(m);if(D.pat)settle(A());else if(D.rfill)cover(D);break}
  case'cnt':{if(n>0){const q=seat(v);if(D.pat)D.rows[0].seats.push(q);else{let r=null;for(const w of D.rows)if(w.seats.some(s=>s.s===v))r=w;if(r)r.seats.splice(r.seats.findLastIndex(s=>s.s===v)+1,0,q);else{const f=D.free.findLast(s=>s.s===v);if(f)D.free.push({...q,x:f.x+70,y:f.y});else D.rows.at(-1).seats.push(q)}}}
-  else{const l=ofSec(D,v);if(!l.length)return;take((l.findLast(s=>!s.n)||l.at(-1)).id)}settle(D);break}
+  else{const l=ofSec(D,v);if(!l.length)return;take((l.findLast(s=>!s.n)||l.at(-1)).id)}settle(A());break}
  case'paint':ui.paint=ui.paint===v?null:v;return panel();
  case'ed':ui.ed=v;ui.paint=null;paint();return panel();
  case'est':D.secs.find(c=>c.k===ui.ed).st=+v;break;
- case'mv':{const x=D.secs.findIndex(c=>c.k===ui.ed),y=x+ +v;[D.secs[x],D.secs[y]]=[D.secs[y],D.secs[x]];settle(D);break}
- case'delsec':ofSec(D,ui.ed).forEach(q=>take(q.id));D.secs=D.secs.filter(c=>c.k!==ui.ed);ui.ed=null;settle(D);break;
+ case'mv':{const x=D.secs.findIndex(c=>c.k===ui.ed),y=x+ +v;[D.secs[x],D.secs[y]]=[D.secs[y],D.secs[x]];settle(A());break}
+ case'delsec':ofSec(D,ui.ed).forEach(q=>take(q.id));D.secs=D.secs.filter(c=>c.k!==ui.ed);ui.ed=null;settle(A());break;
  case'sub':ui.sub=v;paint();return panel();
  case'tog':D[v]=!D[v];if(D.rfill)cover(D);break;
  case'stg':D.stage.on=!D.stage.on;break;
@@ -489,8 +543,8 @@ function act(a,v,n){const i=D.items.find(i=>i.id===ui.sel),g=cur(),s=ui.sel&&fin
  case'delitem':D.items=D.items.filter(o=>o!==i);ui.sel=null;break;
  case'seatsec':if(s.s!==v){s.s=v;D.pat=null}break;
  case'lead':s.lead=s.lead?0:1;break;
- case'delseat':take(ui.sel);ui.sel=null;settle(D);break;
- case'step':{const p=place(D),x=p.findIndex(q=>q.s.id===ui.sel);ui.sel=p[(x+ +v+p.length)%p.length].s.id;quiet();return panel()}
+ case'delseat':take(ui.sel);ui.sel=null;settle(A());break;
+ case'step':{const p=place(D),x=p.findIndex(q=>q.s.id===ui.sel);ui.sel=p[(x+ +v+p.length)%p.length].s.id;setAct(seatG(ui.sel));quiet();return panel()}
  case'nsec':applyNames();ui.nsec=v;break;
  case'names':applyNames();commit();return toast(t('ok'));
  case'units':ui.ft=v==='1';store.set('ft',ui.ft);return panel();
@@ -504,17 +558,17 @@ function act(a,v,n){const i=D.items.find(i=>i.id===ui.sel),g=cur(),s=ui.sel&&fin
  case'turn':turn(secOf(D,s.s),s,n);break;
  case'dv':D.secs.find(c=>c.k===v).dv=n;break;
  case'dvall':D.secs.forEach(c=>c.dv=+v);break;
- case'dvg':gather(D);break;
- case'mirror':D.rows.forEach(r=>{r.seats.reverse();if(r.off)r.off=-r.off});D.free.forEach(q=>q.x=-q.x);D.risers.forEach(q=>q.s=-q.s);D.items.forEach(q=>{q.x=-q.x;q.rot=-q.rot});if(D.pat==='m')D.pat=null;else if(D.pat==='r'){const h=Math.ceil(D.secs.length/2);D.secs=[...D.secs.slice(0,h).reverse(),...D.secs.slice(h).reverse()]}else D.secs.reverse();break;
+ case'dvg':gather(A());break;
+ case'mirror':D.rows.forEach(r=>{r.seats.reverse();if(r.off)r.off=-r.off});D.free.forEach(q=>q.x=-q.x);D.risers.forEach(q=>q.s=-q.s);if(D.groups.length<2)D.items.forEach(q=>{q.x=-q.x;q.rot=-q.rot});if(D.pat==='m')D.pat=null;else if(D.pat==='r'){const h=Math.ceil(D.secs.length/2);D.secs=[...D.secs.slice(0,h).reverse(),...D.secs.slice(h).reverse()]}else D.secs.reverse();break;
  case'open':return $('#open').click();
  case'png':case'pdf':case'json':return exp(a);
  }
  commit()}
 function applyNames(){const el=$('#names');if(!el||!ui.nsec)return;const l=el.value.split('\n').map(v=>v.trim().slice(0,60));while(l.length&&!l.at(-1))l.pop();let q=ofSec(D,ui.nsec);const more=l.length-q.length;
  for(let i=0;i<Math.min(more,200);i++){const n=seat(ui.nsec);if(D.pat){D.rows.at(-1).seats.push(n)}else{let r=D.rows.findLast(r=>r.seats.some(s=>s.s===ui.nsec))||D.rows.at(-1);const x=r.seats.findLastIndex(s=>s.s===ui.nsec);r.seats.splice(x<0?r.seats.length:x+1,0,n)}}
- if(more>0)settle(D);ofSec(D,ui.nsec).forEach((s,i)=>{const m=(l[i]||'').match(/^(.*?\S)[\s,;]+(9\d|1\d\d|2[0-2]\d)(?:\s*cm)?$/i);s.n=m?m[1]:l[i]||'';if(m)s.h=+m[2];else delete s.h})}
+ if(more>0)settle(A());ofSec(D,ui.nsec).forEach((s,i)=>{const m=(l[i]||'').match(/^(.*?\S)[\s,;]+(9\d|1\d\d|2[0-2]\d)(?:\s*cm)?$/i);s.n=m?m[1]:l[i]||'';if(m)s.h=+m[2];else delete s.h})}
 function byHeight(){for(const c of D.secs)for(let p=nDv(c)>1?0:-1;p<nDv(c)&&(p<0||nDv(c)>1);p++){const q=D.rows.flatMap(r=>r.seats).filter(s=>s.s===c.k&&part(c,s)===p),k=q.filter(s=>s.h),a=k.length?k.reduce((v,s)=>v+s.h,0)/k.length:0;if(a){const o=q.map(s=>({...s})).sort((x,y)=>(x.h||a)-(y.h||a));q.forEach((s,i)=>copyP(s,o[i]))}if(p<0)break}
- for(const c of D.secs)spread(D,c,autoN(c).filter(n=>n!==nDv(c)))}
+ for(const c of D.secs)spread(A(),c,autoN(c).filter(n=>n!==nDv(c)))}
 $('#undo').onclick=()=>go(-1);$('#redo').onclick=()=>go(1);$('#file').onclick=()=>{ui.file=!ui.file;ui.sel=null;ui.open=true;panel();paint()};
 $('#title').oninput=e=>{D.name=e.target.value};$('#title').onchange=()=>commit();
 addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)&&e.target.type!=='range')return;const m=e.ctrlKey||e.metaKey;if(m&&e.key.toLowerCase()==='z'){e.preventDefault();go(e.shiftKey?1:-1)}else if(m&&e.key.toLowerCase()==='y'){e.preventDefault();go(1)}
@@ -525,17 +579,17 @@ const dl=self.claude?.use?self.claude.use('downloads').catch(()=>null):null;
 async function give(name,blob){try{if(dl){const x=await Promise.race([dl,new Promise(r=>setTimeout(r,8000,null))]);if(!x)throw 0;await x.save({filename:name,data:blob})}else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000)}toast(t('ok'))}catch(e){if(e?.code!=='declined')toast(t('nosave'))}}
 const ff='"Rethink Sans",system-ui,sans-serif';
 async function sheet(W,H,fr){const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);x.fillStyle='#2a1418';x.font=`800 ${H*.04}px ${ff}`;x.fillText(D.name||t('untitled'),W*.03,H*.062,W*.94);
- x.font=`600 ${H*.019}px ${ff}`;let lx=W*.03,ly=H*.1;for(const[s,pp]of D.secs.flatMap(c=>nDv(c)>1?Array.from({length:nDv(c)},(_,p)=>[c,p]):[[c,-1]])){const n=ofSec(D,s.k).filter(q=>part(s,q)===pp).length;if(!n)continue;const l=pp<0?`${sName(s)} ${n}`:`${pAb(s,pp)}: ${n}`,w=x.measureText(l).width+H*.055;if(lx+w>W*.97){lx=W*.03;ly+=H*.033}x.fillStyle=pCol(s,pp);x.beginPath();x.arc(lx+H*.01,ly-H*.006,H*.01,0,7);x.fill();x.fillStyle='#2a1418';x.fillText(l,lx+H*.027,ly);lx+=w}
+ x.font=`600 ${H*.019}px ${ff}`;let lx=W*.03,ly=H*.1;for(const[s,pp,tt,G0]of D.groups.flatMap((G,gi)=>[...(D.groups.length>1?[[G,gi,1]]:[]),...G.secs.flatMap(c=>nDv(c)>1?Array.from({length:nDv(c)},(_,p)=>[c,p,0,G]):[[c,-1,0,G]])])){if(tt){const l=(s.gn||t('group')+' '+(pp+1))+':';x.font=`800 ${H*.019}px ${ff}`;const w=x.measureText(l).width+H*.012;if(lx+w>W*.85){lx=W*.03;ly+=H*.031}x.fillStyle='#2a1418';x.fillText(l,lx,ly);lx+=w;x.font=`600 ${H*.019}px ${ff}`;continue}const n=ofSec(G0,s.k).filter(q=>part(s,q)===pp).length;if(!n)continue;const l=pp<0?`${sName(s)} ${n}`:`${pAb(s,pp)}: ${n}`,w=x.measureText(l).width+H*.055;if(lx+w>W*.97){lx=W*.03;ly+=H*.033}x.fillStyle=pCol(s,pp);x.beginPath();x.arc(lx+H*.01,ly-H*.006,H*.01,0,7);x.fill();x.fillStyle='#2a1418';x.fillText(l,lx+H*.027,ly);lx+=w}
  const b=fr?frontBounds(D,ui.eye):bounds(D),f=ui.flip&&!fr?-1:1,y0=ly+H*.02,bw=b[2]-b[0]+20,bh=b[3]-b[1]+20,z=Math.min(W*.94/bw,(H*.98-y0)/bh),w=Math.round(bw*z),h=Math.round(bh*z),cx=(b[0]+b[2])/2*f,cy=(b[1]+b[3])/2*f;
  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="${cx-bw/2} ${cy-bh/2} ${bw} ${bh}" font-family="system-ui,Arial,sans-serif">${(fr?front:draw)(D,{eye:ui.eye,pal:PAL.print,flip:ui.flip,lab:ui.lab,print:true})}</svg>`;
  const im=new Image(),u=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));await new Promise((r,j)=>{im.onload=r;im.onerror=j;im.src=u});x.drawImage(im,(W-w)/2,y0+(H*.98-y0-h)/2,w,h);URL.revokeObjectURL(u);return c}
 function lists(W,H){const ps=place(D),pages=[];let c,x,col,y;const cols=4,cw=W*.94/cols,lh=H*.026,np=()=>{c=document.createElement('canvas');c.width=W;c.height=H;x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);x.fillStyle='#2a1418';x.font=`800 ${H*.032}px ${ff}`;x.fillText(D.name||t('untitled'),W*.03,H*.06,W*.94);col=0;y=H*.11;pages.push(c)},adv=k=>{if(y+lh*k>H*.96){col++;y=H*.11;if(col>=cols)np()}};np();
- for(const s of D.secs){const l=ps.filter(p=>p.s.s===s.k).sort((a,b)=>part(s,a.s)-part(s,b.s));if(!l.length)continue;adv(3);x.fillStyle=s.col;x.font=`800 ${H*.021}px ${ff}`;x.fillText(`${sName(s)} (${l.length})`,W*.03+col*cw,y,cw*.94);y+=lh;l.forEach((p,i)=>{adv(1);x.font=`400 ${H*.018}px ${ff}`;x.fillStyle='#2a1418';x.fillText(`${i+1}. ${p.s.n||'________________'}`,W*.03+col*cw,y,cw*.72);x.fillStyle='#777';if(p.row>=0||nDv(s)>1)x.fillText([nDv(s)>1&&pAb(s,p.s),p.row>=0&&`${t('row')} ${p.row+1}`].filter(Boolean).join(' · '),W*.03+col*cw+cw*.75,y,cw*.2);y+=lh});y+=lh*.7}return pages}
+ for(const[gi,G]of D.groups.entries())for(const s of G.secs){const l=ps.filter(p=>p.g===gi&&p.s.s===s.k).sort((a,b)=>part(s,a.s)-part(s,b.s));if(!l.length)continue;adv(3);x.fillStyle=s.col;x.font=`800 ${H*.021}px ${ff}`;x.fillText(`${D.groups.length>1&&G.gn?G.gn+' · ':''}${sName(s)} (${l.length})`,W*.03+col*cw,y,cw*.94);y+=lh;l.forEach((p,i)=>{adv(1);x.font=`400 ${H*.018}px ${ff}`;x.fillStyle='#2a1418';x.fillText(`${i+1}. ${p.s.n||'________________'}`,W*.03+col*cw,y,cw*.72);x.fillStyle='#777';if(p.row>=0||nDv(s)>1)x.fillText([nDv(s)>1&&pAb(s,p.s),p.row>=0&&`${t('row')} ${p.row+1}`].filter(Boolean).join(' · '),W*.03+col*cw+cw*.75,y,cw*.2);y+=lh});y+=lh*.7}return pages}
 function mkpdf(cs){const enc=new TextEncoder(),parts=[],off=[];let len=0;const put=b=>{const u=typeof b==='string'?enc.encode(b):b;parts.push(u);len+=u.length},obj=(n,f)=>{off[n]=len;put(n+' 0 obj\n');f();put('\nendobj\n')},N=cs.length;put('%'+'PDF-1.4\n');
  obj(1,()=>put('<</Type/Catalog/Pages 2 0 R>>'));obj(2,()=>put(`<</Type/Pages/Count ${N}/Kids[${cs.map((_,i)=>3+i*3+' 0 R').join(' ')}]>>`));
  cs.forEach((c,i)=>{const a=3+i*3,s='q 842 0 0 595 0 0 cm /I Do Q',j=Uint8Array.from(atob(c.toDataURL('image/jpeg',.92).split(',')[1]),q=>q.charCodeAt(0));obj(a,()=>put(`<</Type/Page/Parent 2 0 R/MediaBox[0 0 842 595]/Resources<</XObject<</I ${a+2} 0 R>>>>/Contents ${a+1} 0 R>>`));obj(a+1,()=>put(`<</Length ${s.length}>>stream\n${s}\nendstream`));obj(a+2,()=>{put(`<</Type/XObject/Subtype/Image/Width ${c.width}/Height ${c.height}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${j.length}>>stream\n`);put(j);put('\nendstream')})});
  const x=len,n=3+N*3;put(`xref\n0 ${n}\n0000000000 65535 f \n`+off.slice(1).map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+`trailer<</Size ${n}/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`);return new Blob(parts,{type:'application/pdf'})}
-async function exp(k){const nm=(D.name||'colocancion').normalize('NFD').replace(/[^\w -]/g,'').trim().replace(/\s+/g,'-')||'colocancion';try{
+async function exp(k){const nm=(D.name||'colocacions').normalize('NFD').replace(/[^\w -]/g,'').trim().replace(/\s+/g,'-')||'colocacions';try{
  if(k==='json')return give(nm+'.json',new Blob([JSON.stringify(D)],{type:'application/json'}));
  const c=await sheet(2526,1785,k==='png'&&ui.front);if(k==='png')return give(nm+'.png',await new Promise(r=>c.toBlob(r)));
  await give(nm+'.pdf',mkpdf([c,await sheet(2526,1785,true),...lists(2105,1488)]))}catch{toast(t('nosave'))}}
@@ -548,7 +602,7 @@ $('#lang').onclick=()=>$('#flags').hidden=!$('#flags').hidden;$('#flags').onclic
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#flags,#lang'))$('#flags').hidden=true});
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{paint();panel()});new MutationObserver(()=>{paint();panel()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 function sample(){const d=TPL.cb(),N={S:'Uxía Noa Sabela Iria Antía Carme Lúa Xiana Alba Tareixa Maruxa Olalla',A:'Rosalía Branca Icía Paula Aldara Eva Lucía Marta Sara Comba Inés Helena',T:'Brais Xoel Martiño Anxo Roi Iago Hugo Paulo Antón',B:'Breixo Uxío Xurxo Mateo Lois Nuno Fiz Duarte Xián'};for(const k in N)ofSec(d,k).forEach((s,i)=>{s.n=N[k].split(' ')[i];s.h={S:158,A:161,T:172,B:175}[k]+(i*7)%13});d.name=SMP[LG.indexOf(L)];return d}
-function start(h){setLang(LG.includes(L)?L:'gl');const c=docs[store.get('cur','')];load(h?.d?.v===1?h.d:c?JSON.parse(JSON.stringify(c)):sample())}
+function start(h){setLang(LG.includes(L)?L:'gl');const c=docs[store.get('cur','')];load(h?.d?.v===1?JSON.parse(JSON.stringify(h.d)):c?JSON.parse(JSON.stringify(c)):sample())}
 self.claude?.hot?.snapshot?.(()=>({d:D}));
 if(self.claude?.hot?.ready)self.claude.hot.ready(start);else start(self.claude?.hot?.data);
 window.__ml={get D(){return D},place:()=>place(D),V,ui};
